@@ -5,7 +5,7 @@ An Alliance Auth app for running a freight service.
 [![release](https://img.shields.io/pypi/v/aa-freight?label=release)](https://pypi.org/project/aa-freight/)
 [![python](https://img.shields.io/pypi/pyversions/aa-freight)](https://pypi.org/project/aa-freight/)
 [![django](https://img.shields.io/pypi/djversions/aa-freight?label=django)](https://pypi.org/project/aa-freight/)
-[![CI/CD Pipeline](https://github.com/AllianceAuth-Apps/aa-freight/actions/workflows/ci-cd.yaml/badge.svg)](https://github.com/AllianceAuth-Apps/aa-freight/actions/workflows/ci-cd.yaml)
+[![CI/CD](https://github.com/AllianceAuth-Apps/aa-freight/actions/workflows/ci-cd.yaml/badge.svg)](https://github.com/AllianceAuth-Apps/aa-freight/actions/workflows/ci-cd.yaml)
 [![codecov](https://codecov.io/github/AllianceAuth-Apps/aa-freight/graph/badge.svg?token=2SItpjDnGw)](https://codecov.io/github/AllianceAuth-Apps/aa-freight)
 [![license](https://img.shields.io/badge/license-MIT-green)](https://github.com/AllianceAuth-Apps/aa-freight#MIT-1-ov-file)
 [![pre-commit](https://img.shields.io/badge/pre--commit-enabled-brightgreen?logo=pre-commit&logoColor=white)](https://github.com/pre-commit/pre-commit)
