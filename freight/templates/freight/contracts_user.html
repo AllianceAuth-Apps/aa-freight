@@ -10,29 +10,26 @@
         <li class="nav-item" role="presentation">
             <button class="nav-link active" data-bs-target="#active_contracts" aria-controls="active_contracts" role="tab" data-bs-toggle="tab">
                 {{ user_name }}
-            </a>
+            </button>
         </li>
     </ul>
 
-    <div class="card card-tab">
+    <div class="card">
         <div class="card-body">
             <div class="tab-content">
                 <div role="tabpanel" class="tab-pane active" id="active_contracts">
                     {% include "freight/partials/contract_table.html" with tab_name="tab_user_contracts" %}
                 </div>
             </div>
+
+            {% include "freight/partials/contracts_legend.html" %}
         </div>
     </div>
-
-    {% include "freight/partials/contracts_legend.html" %}
-
-
 {% endblock %}
 
 {% block extra_javascript %}
 
     {% include "freight/partials/contracts_js_includes.html" %}
-    {% include "freight/partials/global_js.html" %}
 
     <script type="application/javascript">
         $(document).ready(function(){
@@ -46,7 +43,6 @@
 {% block extra_css %}
     {% include 'bundles/datatables-css-bs5.html' %}
 
-    <link href="{% static 'freight/css/kalkoken.css' %}" type="text/css" rel="stylesheet">
     <link href="{% static 'freight/css/contracts.css' %}" type="text/css" rel="stylesheet">
 {% endblock %}
 

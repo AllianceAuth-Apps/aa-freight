@@ -23,4 +23,56 @@
     .tab-contract tbody td:nth-child(6) {
         text-align: right;
     }
+
+    /* contract state: colored stripe on the left edge of the row.
+    Drawn inside the cell, because a border would sit outside
+    the inset box-shadow Bootstrap uses for striping and hover. */
+    .contract-in-progress {
+        --contract-stripe-color: var(--bs-info);
+    }
+
+    .contract-failed {
+        --contract-stripe-color: var(--bs-danger);
+    }
+
+    .contract-completed {
+        --contract-stripe-color: var(--bs-success);
+    }
+
+    .tab-contract > tbody > tr > td:first-child,
+    .contract-legend {
+        position: relative;
+    }
+
+    /* space between stripe and status, same for all rows to keep them aligned */
+    .tab-contract > thead > tr > th:first-child,
+    .tab-contract > tbody > tr > td:first-child {
+        padding-left: 1rem;
+    }
+
+    .legend-item + .legend-item {
+        margin-left: 1.25rem;
+    }
+
+    .contract-legend {
+        padding-left: 10px;
+    }
+
+    .tab-contract > tbody > tr[class*="contract-"] > td:first-child::before,
+    .contract-legend::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 0;
+        width: 4px;
+        background-color: var(--contract-stripe-color);
+    }
+}
+
+@media (forced-colors: active) {
+    .tab-contract > tbody > tr[class*="contract-"] > td:first-child::before,
+    .contract-legend::before {
+        background-color: CanvasText;
+    }
 }

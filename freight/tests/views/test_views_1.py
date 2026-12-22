@@ -340,7 +340,7 @@ class TestContractListData_ResponseDetails(NoSocketsTestCase):
         data = json_response_to_python(response)["data"]
         obj = data[0]
         self.assertEqual(obj["contract_id"], contract.contract_id)
-        self.assertEqual(obj["status"], "in_progress")
+        self.assertEqual(obj["status"], "in progress")
 
 
 @patch(MODULE_PATH + ".messages", autospec=True)

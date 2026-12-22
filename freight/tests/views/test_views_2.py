@@ -175,6 +175,25 @@ class TestCalculator_Form(NoSocketsTestCase):
         self.assertIsNone(response.context.get("errors"))
         self.assertEqual(response.context["price"], 98_000_000)
 
+    def test_should_show_note_for_bidirectional_routes_only(self):
+        for is_bidirectional in (True, False):
+            with self.subTest(is_bidirectional=is_bidirectional):
+                # given
+                pricing = PricingFactory(
+                    price_base=500_000_000, is_bidirectional=is_bidirectional
+                )
+                self.client.force_login(self.user)
+
+                # when
+                response = self.client.post(
+                    reverse("freight:calculator"), data={"pricing": pricing.pk}
+                )
+
+                # then
+                self.assertEqual(response.context["price"], 500_000_000)
+                has_note = "this route is bidirectional" in response.content.decode()
+                self.assertEqual(has_note, is_bidirectional)
+
     def test_should_show_error_when_volume_is_required_and_missing(self):
         # given
         self.client.force_login(self.user)

@@ -39,7 +39,7 @@
                 <!-- Route -->
                 <div role="tabpanel" class="tab-pane active" id="routes">
                     <div class="table-responsive">
-                        <table class="table table-striped table-width-fix" id="tab_routes">
+                        <table class="table table-striped w-100" id="tab_routes">
                             <thead>
                                 <tr>
                                     <th>{% translate "Name" %}</th>
@@ -53,7 +53,7 @@
                             </thead>
                             <tbody></tbody>
                             <tfoot>
-                                <tr class="success">
+                                <tr>
                                     <th>{% translate "Totals" %}</th>
                                     <th></th>
                                     <th></th>
@@ -70,7 +70,7 @@
                 <!-- Pilots -->
                 <div role="tabpanel" class="tab-pane" id="pilots">
                     <div class="table-responsive">
-                        <table class="table table-striped table-width-fix" id="tab_pilots">
+                        <table class="table table-striped w-100" id="tab_pilots">
                             <thead>
                                 <tr>
                                     <th>{% translate "Name" %}</th>
@@ -83,7 +83,7 @@
                             </thead>
                             <tbody></tbody>
                             <tfoot>
-                                <tr class="success">
+                                <tr>
                                     <th>{% translate "Totals" %}</th>
                                     <th></th>
                                     <th></th>
@@ -100,7 +100,7 @@
                 <div role="tabpanel" class="tab-pane" id="pilot_corporations">
                     <div class="table-responsive">
                         <table
-                            class="table table-striped table-width-fix"
+                            class="table table-striped w-100"
                             id="tab_pilot_corporations">
                             <thead>
                                 <tr>
@@ -114,7 +114,7 @@
                             </thead>
                             <tbody></tbody>
                             <tfoot>
-                                <tr class="success">
+                                <tr>
                                     <th>{% translate "Totals" %}</th>
                                     <th></th>
                                     <th></th>
@@ -131,7 +131,7 @@
                 <div role="tabpanel" class="tab-pane" id="customers">
                     <div class="table-responsive">
                         <table
-                            class="table table-striped table-width-fix"
+                            class="table table-striped w-100"
                             id="tab_customers">
                             <thead>
                                 <tr>
@@ -145,7 +145,7 @@
                             </thead>
                             <tbody></tbody>
                             <tfoot>
-                                <tr class="success">
+                                <tr>
                                     <th>{% translate "Totals" %}</th>
                                     <th></th>
                                     <th></th>
@@ -158,32 +158,21 @@
                     </div>
                 </div>
             </div>
+
+            <p class="text-muted mt-3 mb-0">
+                {% blocktranslate trimmed %}
+                    Statistics calculated for all contracts finished within the last {{ max_days }} days
+                {% endblocktranslate %}
+            </p>
         </div>
     </div>
-
-    <p class="text-muted">
-        {% blocktranslate %}
-            Statistics calculated for all contracts finished within the last {{ max_days }} days
-        {% endblocktranslate %}
-    </p>
-
 {% endblock %}
 
 {% block extra_javascript %}
     {% include 'bundles/datatables-js-bs5.html' %}
-    {% include "freight/partials/global_js.html" %}
+    <script type="application/javascript" src="{% static 'freight/js/global.js' %}"></script>
 
     <script type="application/javascript">
-        // Remove the formatting to get integer data for summation
-        function intVal(i)
-        {
-            return typeof i === 'string'
-                ? i.replace(/[\$,]/g, '')*1
-                : typeof i === 'number'
-                    ? i
-                    : 0;
-        };
-
         $(document).ready(function(){
             $('#tab_routes').DataTable({
                 ajax: {
@@ -199,11 +188,11 @@
                     },
                     {
                         data: 'rewards',
-                        render: $.fn.dataTable.render.formatISK()
+                        render: $.fn.dataTable.render.formatisk()
                     },
                     {
                         data: 'collaterals',
-                        render: $.fn.dataTable.render.formatISK()
+                        render: $.fn.dataTable.render.formatisk()
                     },
                     {
                         data: 'volume',
@@ -246,11 +235,11 @@
                     },
                     {
                         data: 'rewards',
-                        render: $.fn.dataTable.render.formatISK()
+                        render: $.fn.dataTable.render.formatisk()
                     },
                     {
                         data: 'collaterals',
-                        render: $.fn.dataTable.render.formatISK()
+                        render: $.fn.dataTable.render.formatisk()
                     },
                     {
                         data: 'volume',
@@ -283,11 +272,11 @@
                     },
                     {
                         data: 'rewards',
-                        render: $.fn.dataTable.render.formatISK()
+                        render: $.fn.dataTable.render.formatisk()
                     },
                     {
                         data: 'collaterals',
-                        render: $.fn.dataTable.render.formatISK()
+                        render: $.fn.dataTable.render.formatisk()
                     },
                     {
                         data: 'volume',
@@ -320,11 +309,11 @@
                     },
                     {
                         data: 'rewards',
-                        render: $.fn.dataTable.render.formatISK()
+                        render: $.fn.dataTable.render.formatisk()
                     },
                     {
                         data: 'collaterals',
-                        render: $.fn.dataTable.render.formatISK()
+                        render: $.fn.dataTable.render.formatisk()
                     },
                     {
                         data: 'volume',
@@ -347,7 +336,6 @@
 {% block extra_css %}
     {% include 'bundles/datatables-css-bs5.html' %}
 
-    <link href="{% static 'freight/css/kalkoken.css' %}" type="text/css" rel="stylesheet" />
     <link
         href="{% static 'freight/css/statistics.css' %}"
         type="text/css"
