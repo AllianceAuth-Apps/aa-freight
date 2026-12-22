@@ -1,8 +1,5 @@
 """Admin site for Freight."""
 
-# pylint: disable=missing-class-docstring, missing-function-docstring
-
-
 from django.conf import settings
 from django.contrib import admin
 from django.utils.html import format_html
@@ -45,10 +42,7 @@ class LocationAdmin(admin.ModelAdmin):
 
     @admin.action(description=_("Update selected locations from ESI"))
     def update_location(self, request, queryset):
-        location_ids = []
-        for obj in queryset:
-            location_ids.append(obj.pk)
-
+        location_ids = [obj.pk for obj in queryset]
         update_locations.delay(location_ids)
         self.message_user(
             request,

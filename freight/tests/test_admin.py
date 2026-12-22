@@ -17,7 +17,7 @@ from freight.tests.testdata.factories_2 import (
 MODULE_PATH = "freight.admin"
 
 
-class MockRequest(object):
+class MockRequest:
     def __init__(self, user=None):
         self.user = user
 

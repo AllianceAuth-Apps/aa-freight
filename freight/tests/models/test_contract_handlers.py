@@ -1,6 +1,6 @@
 import datetime as dt
 from http import HTTPStatus
-from typing import NamedTuple, Set
+from typing import NamedTuple
 from unittest.mock import patch
 
 import pook
@@ -139,16 +139,18 @@ class TestContractHandler_OperationModeFriendly(NoSocketsTestCase):
             (ContractHandler.Mode.CORP_PUBLIC, FREIGHT_OPERATION_MODES[3][1]),
         ]
         for mode, want in cases:
-            with self.subTest(mode=mode):
-                with patch(MODULE_PATH + ".FREIGHT_OPERATION_MODE", mode):
-                    handler = ContractHandlerFactory(operation_mode=mode)
-                    self.assertEqual(handler.operation_mode_display, want)
+            with (
+                self.subTest(mode=mode),
+                patch(MODULE_PATH + ".FREIGHT_OPERATION_MODE", mode),
+            ):
+                handler = ContractHandlerFactory(operation_mode=mode)
+                self.assertEqual(handler.operation_mode_display, want)
 
     def test_should_raise_exception_for_unknown_mode(self):
         handler = ContractHandlerFactory()
         handler.operation_mode = "invalid"
         with self.assertRaises(ValueError):
-            handler.operation_mode_display
+            _ = handler.operation_mode_display
 
 
 class TestContractHandler_Mode_Category(NoSocketsTestCase):
@@ -498,7 +500,7 @@ class TestContractHandler_UpdateContractsEsi(TransactionTestCase):
 
         class Case(NamedTuple):
             operation_mode: ContractHandler.Mode
-            contract_ids: Set[int]
+            contract_ids: set[int]
 
         cases = [
             Case(ContractHandler.Mode.CORP_IN_ALLIANCE, {101, 103}),
@@ -591,12 +593,14 @@ class TestContractHandler_UpdateContractsEsi(TransactionTestCase):
             operation_mode=ContractHandler.Mode.MY_ALLIANCE
         )
         # when/then
-        with self.assertRaises(ValueError):
-            with patch(
+        with (
+            self.assertRaises(ValueError),
+            patch(
                 MODULE_PATH + ".FREIGHT_OPERATION_MODE",
                 FREIGHT_OPERATION_MODE_MY_CORPORATION,
-            ):
-                handler.update_contracts_esi()
+            ),
+        ):
+            handler.update_contracts_esi()
 
     @pook.on
     def test_abort_when_no_sync_char(self):
@@ -605,12 +609,14 @@ class TestContractHandler_UpdateContractsEsi(TransactionTestCase):
             operation_mode=ContractHandler.Mode.MY_ALLIANCE, character=None
         )
         # when/Then
-        with self.assertRaises(ValueError):
-            with patch(
+        with (
+            self.assertRaises(ValueError),
+            patch(
                 MODULE_PATH + ".FREIGHT_OPERATION_MODE",
                 FREIGHT_OPERATION_MODE_MY_ALLIANCE,
-            ):
-                handler.update_contracts_esi()
+            ),
+        ):
+            handler.update_contracts_esi()
 
 
 class TestEveEntity(NoSocketsTestCase):

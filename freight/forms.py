@@ -27,14 +27,13 @@ class CalculatorForm(forms.Form):
     )
     collateral = forms.IntegerField(
         help_text=(
-            "Collateral in ISK, must be roughly equal to the est. "
-            "value of your cargo"
+            "Collateral in ISK, must be roughly equal to the est. value of your cargo"
         ),
         required=False,
         validators=[MinValueValidator(0)],
     )
 
-    def clean(self):
+    def clean(self):  # noqa: D102
         pricing = self.cleaned_data.get("pricing")
         if pricing:
             issue_prefix = "Issues:"

@@ -1,3 +1,5 @@
+"""Hooks for integrating Freight with Alliance Auth."""
+
 from allianceauth import hooks
 from allianceauth.services.hooks import MenuItemHook, UrlHook
 
@@ -9,7 +11,7 @@ from .models import Contract
 class ExampleMenuItem(MenuItemHook):
     """This class ensures only authorized users will see the menu entry"""
 
-    def __init__(self):
+    def __init__(self):  # noqa: D107
         # setup menu entry for sidebar
         MenuItemHook.__init__(
             self,
@@ -19,7 +21,7 @@ class ExampleMenuItem(MenuItemHook):
             navactive=["freight:"],
         )
 
-    def render(self, request):
+    def render(self, request):  # noqa: D102
         if request.user.has_perm("freight.basic_access"):
             if request.user.has_perm("freight.view_contracts"):
                 app_count = Contract.objects.all().pending_count()
@@ -31,10 +33,10 @@ class ExampleMenuItem(MenuItemHook):
 
 
 @hooks.register("menu_item_hook")
-def register_menu():
+def register_menu():  # noqa: D103
     return ExampleMenuItem()
 
 
 @hooks.register("url_hook")
-def register_urls():
+def register_urls():  # noqa: D103
     return UrlHook(urls, "freight", r"^freight/")

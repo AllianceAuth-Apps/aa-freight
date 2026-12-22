@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Tuple
+from typing import TYPE_CHECKING
 
 from allianceauth.eveonline.models import EveCharacter, EveCorporationInfo
 
@@ -12,7 +12,7 @@ if TYPE_CHECKING:
 
 def update_or_create_eveentity_from_character(
     character: EveCharacter, category: str
-) -> Tuple[EveEntity, bool]:
+) -> tuple[EveEntity, bool]:
     """Update or create an EVE Entity from an EveCharacter."""
     from .models import EveEntity
 
@@ -49,7 +49,7 @@ def update_or_create_eveentity_from_character(
     raise ValueError(f"Invalid category: f{category}")
 
 
-def get_or_create_eve_character(character_id: int) -> Tuple[EveCharacter, bool]:
+def get_or_create_eve_character(character_id: int) -> tuple[EveCharacter, bool]:
     """Get or create an EVE character from ESI."""
     try:
         return EveCharacter.objects.get(character_id=character_id), False
@@ -59,7 +59,7 @@ def get_or_create_eve_character(character_id: int) -> Tuple[EveCharacter, bool]:
 
 def get_or_create_eve_corporation_info(
     corporation_id: int,
-) -> Tuple[EveCorporationInfo, bool]:
+) -> tuple[EveCorporationInfo, bool]:
     """Get or create an EVE corporation from ESI."""
     try:
         return (EveCorporationInfo.objects.get(corporation_id=corporation_id), False)

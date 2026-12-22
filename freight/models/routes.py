@@ -1,7 +1,5 @@
 """Pricing and location models."""
 
-from typing import List, Optional
-
 from django.core.exceptions import ValidationError
 from django.core.validators import MinValueValidator
 from django.db import models
@@ -138,7 +136,7 @@ class Pricing(models.Model):
         verbose_name=_("days to complete"),
         help_text=_("Recommended days for contract completion"),
     )
-    details = models.TextField(
+    details = models.TextField(  # noqa: DJ001
         default=None,
         null=True,
         blank=True,
@@ -233,7 +231,7 @@ class Pricing(models.Model):
     def __repr__(self) -> str:
         return f"{self.__class__.__name__}(pk={self.pk}, name='{self.name_full}')"
 
-    def clean(self):
+    def clean(self):  # noqa: D102
         if (
             self.price_base is None
             and self.price_min is None
@@ -396,8 +394,8 @@ class Pricing(models.Model):
         )
 
     def get_contract_price_check_issues(
-        self, volume: float, collateral: float, reward: float = None
-    ) -> Optional[List[str]]:
+        self, volume: float, collateral: float, reward: float | None = None
+    ) -> list[str] | None:
         """Return list of validation error messages or none if ok."""
         if volume and volume < 0:
             raise ValueError("volume can not be negative")
@@ -446,9 +444,7 @@ class Pricing(models.Model):
 
 
 @receiver(post_save, sender=Pricing)
-def update_contracts_pricing(
-    sender, instance, **kwargs  # pylint: disable=unused-argument
-):
+def update_contracts_pricing(sender, instance, **kwargs):  # noqa: ARG001
     """Update pricing for all contracts."""
     from freight import tasks
 

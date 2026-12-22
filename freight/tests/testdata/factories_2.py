@@ -29,7 +29,7 @@ from freight.models.routes import post_save
 if "discord" in app_labels():
     from allianceauth.services.modules.discord.models import DiscordUser
 else:
-    DiscordUser = None  # pylint: disable=invalid-name
+    DiscordUser = None
 
 T = TypeVar("T")
 _BASE_URL = "https://esi.evetech.net/"
