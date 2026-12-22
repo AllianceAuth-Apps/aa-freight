@@ -54,11 +54,11 @@ function createContractsDataTable(tab_name, view_url) {
         },
         {
             data: "reward",
-            render: $.fn.dataTable.render.formatISK(),
+            render: $.fn.dataTable.render.formatisk(),
         },
         {
             data: "collateral",
-            render: $.fn.dataTable.render.formatISK(),
+            render: $.fn.dataTable.render.formatisk(),
         },
         {
             data: "volume",

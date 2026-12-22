@@ -170,19 +170,9 @@
 
 {% block extra_javascript %}
     {% include 'bundles/datatables-js-bs5.html' %}
-    {% include "freight/partials/global_js.html" %}
+    <script type="application/javascript" src="{% static 'freight/js/global.js' %}"></script>
 
     <script type="application/javascript">
-        // Remove the formatting to get integer data for summation
-        function intVal(i)
-        {
-            return typeof i === 'string'
-                ? i.replace(/[\$,]/g, '')*1
-                : typeof i === 'number'
-                    ? i
-                    : 0;
-        };
-
         $(document).ready(function(){
             $('#tab_routes').DataTable({
                 ajax: {
@@ -198,11 +188,11 @@
                     },
                     {
                         data: 'rewards',
-                        render: $.fn.dataTable.render.formatISK()
+                        render: $.fn.dataTable.render.formatisk()
                     },
                     {
                         data: 'collaterals',
-                        render: $.fn.dataTable.render.formatISK()
+                        render: $.fn.dataTable.render.formatisk()
                     },
                     {
                         data: 'volume',
@@ -245,11 +235,11 @@
                     },
                     {
                         data: 'rewards',
-                        render: $.fn.dataTable.render.formatISK()
+                        render: $.fn.dataTable.render.formatisk()
                     },
                     {
                         data: 'collaterals',
-                        render: $.fn.dataTable.render.formatISK()
+                        render: $.fn.dataTable.render.formatisk()
                     },
                     {
                         data: 'volume',
@@ -282,11 +272,11 @@
                     },
                     {
                         data: 'rewards',
-                        render: $.fn.dataTable.render.formatISK()
+                        render: $.fn.dataTable.render.formatisk()
                     },
                     {
                         data: 'collaterals',
-                        render: $.fn.dataTable.render.formatISK()
+                        render: $.fn.dataTable.render.formatisk()
                     },
                     {
                         data: 'volume',
@@ -319,11 +309,11 @@
                     },
                     {
                         data: 'rewards',
-                        render: $.fn.dataTable.render.formatISK()
+                        render: $.fn.dataTable.render.formatisk()
                     },
                     {
                         data: 'collaterals',
-                        render: $.fn.dataTable.render.formatISK()
+                        render: $.fn.dataTable.render.formatisk()
                     },
                     {
                         data: 'volume',
