@@ -10,7 +10,7 @@
         {% csrf_token %}
         <div class="row">
             <div class="col-md-6">
-                <div class="card">
+                <div class="card mb-3">
                     <div class="card-body">
                         <h5 class="card-title">{% translate "Calculator" %}</h5>
                         {% if has_pricing %}
@@ -23,11 +23,10 @@
                                 </span>
                                 <span class="copy_to_clipboard" data-clipboard-text="{{ price }}">
                                     &nbsp;&nbsp;<i class="far fa-copy"></i></span>
-                                </span>
                             </h2>
-                                <button class="btn btn-success btn-lg" type="submit">
-                                    {% translate "Click To Calculate Reward!" %}
-                                </button>
+                            <button class="btn btn-success btn-lg" type="submit">
+                                {% translate "Click To Calculate Reward!" %}
+                            </button>
                         {% else %}
                             <p class="text-warning">
                                 {% translate "Please define a pricing/route!" %}
@@ -39,95 +38,95 @@
 
             <div class="col-md-6">
 
-                <div class="card">
+                <div class="card mb-3">
                     <div class="card-body" style="min-height: 100px;">
                         <h5 class="card-title">{% translate "Pricing details" %}</h5>
                         {% if pricing %}
-                            <dl class="dl-horizontal">
+                            <dl class="row mb-0">
                                 {% if pricing.is_bidirectional %}
-                                    <dt>{% translate "From / To:" %}</dt>
+                                    <dt class="col-xl-4 mb-xl-2">{% translate "From / To:" %}</dt>
                                 {% else %}
-                                    <dt>{% translate "From:" %}</dt>
+                                    <dt class="col-xl-4 mb-xl-2">{% translate "From:" %}</dt>
                                 {% endif %}
 
-                                <dd>{{ pricing.start_location }}</dd>
+                                <dd class="col-xl-8">{{ pricing.start_location }}</dd>
 
                                 {% if pricing.is_bidirectional %}
-                                    <dt>{% translate "From / To:" %}</dt>
+                                    <dt class="col-xl-4 mb-xl-2">{% translate "From / To:" %}</dt>
                                 {% else %}
-                                    <dt>{% translate "To:" %}</dt>
+                                    <dt class="col-xl-4 mb-xl-2">{% translate "To:" %}</dt>
                                 {% endif %}
-                                <dd>{{ pricing.end_location }}</dd>
+                                <dd class="col-xl-8">{{ pricing.end_location }}</dd>
 
-                                <dt><dt>{% translate "Both directions:" %}</dt></dt>
-                                <dd>{{ pricing.is_bidirectional|yesno }}</dd>
+                                <dt class="col-xl-4 mb-xl-2">{% translate "Both directions:" %}</dt>
+                                <dd class="col-xl-8">{{ pricing.is_bidirectional|yesno }}</dd>
 
                                 {% if pricing.price_min != None %}
-                                    <dt>{% translate "Minimum price:" %}</dt>
-                                    <dd>
+                                    <dt class="col-xl-4 mb-xl-2">{% translate "Minimum price:" %}</dt>
+                                    <dd class="col-xl-8">
                                         {{ pricing.price_min|formatnumber:"0" }}&nbsp;{% translate "ISK" %}
                                     </dd>
                                 {% endif %}
 
                                 {% if pricing.price_base != None %}
                                     {% if pricing.is_fix_price %}
-                                        <dt>{% translate "Fix price:" %}</dt>
+                                        <dt class="col-xl-4 mb-xl-2">{% translate "Fix price:" %}</dt>
                                     {% else %}
-                                        <dt>{% translate "Base price:" %}</dt>
+                                        <dt class="col-xl-4 mb-xl-2">{% translate "Base price:" %}</dt>
                                     {% endif %}
-                                    <dd>{{ pricing.price_base|formatnumber:"0" }}
+                                    <dd class="col-xl-8">{{ pricing.price_base|formatnumber:"0" }}
                                         &nbsp;{% translate "ISK" %}
                                     </dd>
                                 {% endif %}
 
                                 {% if pricing_price_per_volume_eff != None %}
-                                    <dt>{% translate "Price add-on per m3:" %}</dt>
-                                    <dd>
+                                    <dt class="col-xl-4 mb-xl-2">{% translate "Price add-on per m3:" %}</dt>
+                                    <dd class="col-xl-8">
                                         {{ pricing_price_per_volume_eff|formatnumber:"0" }}
                                         &nbsp;{% translate "ISK" %}
                                     </dd>
                                 {% endif %}
 
                                 {% if pricing.price_per_collateral_percent != None %}
-                                    <dt>{% translate "Price add-on collateral:" %}</dt>
-                                    <dd>{{ pricing.price_per_collateral_percent }} %</dd>
+                                    <dt class="col-xl-4 mb-xl-2">{% translate "Price add-on collateral:" %}</dt>
+                                    <dd class="col-xl-8">{{ pricing.price_per_collateral_percent }} %</dd>
                                 {% endif %}
 
                                 {% if pricing.volume_min != None %}
-                                    <dt>{% translate "Min Volume:" %}</dt>
-                                    <dd>
+                                    <dt class="col-xl-4 mb-xl-2">{% translate "Min Volume:" %}</dt>
+                                    <dd class="col-xl-8">
                                         {{ pricing.volume_min|formatnumber:"0"|default_if_none:"-" }}
                                         &nbsp;{% translate "m3" %}
                                     </dd>
                                 {% endif %}
 
                                 {% if pricing.volume_max != None %}
-                                    <dt>{% translate "Max Volume:" %}</dt>
-                                    <dd>
+                                    <dt class="col-xl-4 mb-xl-2">{% translate "Max Volume:" %}</dt>
+                                    <dd class="col-xl-8">
                                         {{ pricing.volume_max|formatnumber:"0"|default_if_none:"-" }}
                                         &nbsp;{% translate "m3" %}
                                     </dd>
                                 {% endif %}
 
                                 {% if pricing.collateral_min != None %}
-                                    <dt>{% translate "Min. Collateral:" %}</dt>
-                                    <dd>
+                                    <dt class="col-xl-4 mb-xl-2">{% translate "Min. Collateral:" %}</dt>
+                                    <dd class="col-xl-8">
                                         {{ pricing.collateral_min|formatnumber:"0" }}
                                         &nbsp;{% translate "ISK" %}
                                     </dd>
                                 {% endif %}
 
                                 {% if pricing.collateral_max != None %}
-                                    <dt>{% translate "Max. Collateral:" %}</dt>
-                                    <dd>
+                                    <dt class="col-xl-4 mb-xl-2">{% translate "Max. Collateral:" %}</dt>
+                                    <dd class="col-xl-8">
                                         {{ pricing.collateral_max|formatnumber:"0" }}
                                         &nbsp;{% translate "ISK" %}
                                     </dd>
                                 {% endif %}
 
                                 {% if pricing.details %}
-                                    <dt>{% translate "Additional Instructions:" %}</dt>
-                                    <dd>{{ pricing.details|linebreaks }}</dd>
+                                    <dt class="col-xl-4 mb-xl-2">{% translate "Additional Instructions:" %}</dt>
+                                    <dd class="col-xl-8">{{ pricing.details|linebreaksbr }}</dd>
                                 {% endif %}
 
                             </dl>
@@ -143,75 +142,78 @@
                     <div class="card-body" style="min-height: 100px;">
                     <h5 class="card-title">{% translate "Your contract" %}</h5>
                         {% if price != None %}
-                            <dl class="dl-horizontal">
-                                <dt>{% translate "Contract Type:" %}</dt>
-                                <dd>{% translate "Courier" %}</dd>
+                            <dl class="row mb-0">
+                                <dt class="col-xl-4 mb-xl-2">{% translate "Contract Type:" %}</dt>
+                                <dd class="col-xl-8">{% translate "Courier" %}</dd>
 
-                                <dt>{% translate "Availability:" %}</dt>
-                                <dd>{{ availability }}</dd>
+                                <dt class="col-xl-4 mb-xl-2">{% translate "Availability:" %}</dt>
+                                <dd class="col-xl-8">{{ availability }}</dd>
 
-                                <dt>{% translate "Location:" %}</dt>
-                                <dd>
+                                <dt class="col-xl-4 mb-xl-2">{% translate "Location:" %}</dt>
+                                <dd class="col-xl-8">
                                     {{ pricing.start_location }}
                                     <span class="copy_to_clipboard" data-clipboard-text="{{ pricing.start_location }}">
                                         &nbsp;&nbsp;<i class="far fa-copy"></i></span>
-                                    </span>
                                 </dd>
 
-                                <hr>
+                            </dl>
 
-                                <dt>{% translate "Ship To:" %}</dt>
-                                <dd>
+                            <hr>
+
+                            <dl class="row mb-0">
+                                <dt class="col-xl-4 mb-xl-2">{% translate "Ship To:" %}</dt>
+                                <dd class="col-xl-8">
                                     {{ pricing.end_location }}
                                     <span class="copy_to_clipboard" data-clipboard-text="{{ pricing.end_location }}">
                                         &nbsp;&nbsp;<i class="far fa-copy"></i></span>
-                                    </span>
                                 </dd>
 
-                                <dt>{% translate "Reward:" %}</dt>
-                                <dd>
+                                <dt class="col-xl-4 mb-xl-2">{% translate "Reward:" %}</dt>
+                                <dd class="col-xl-8">
                                     {{ price|formatnumber:"0"|default_if_none:"???" }}
                                     &nbsp;{% translate "ISK" %}
                                     <span class="copy_to_clipboard" data-clipboard-text="{{ price }}">
                                         &nbsp;&nbsp;<i class="far fa-copy"></i></span>
-                                    </span>
                                 </dd>
 
-                                <dt>{% translate "Collateral:" %}</dt>
-                                <dd>
+                                <dt class="col-xl-4 mb-xl-2">{% translate "Collateral:" %}</dt>
+                                <dd class="col-xl-8">
                                     {{ collateral|formatnumber:"0"|default_if_none:"???" }}
                                     &nbsp;{% translate "ISK" %}
                                     <span class="copy_to_clipboard" data-clipboard-text="{{ collateral }}">
                                         &nbsp;&nbsp;<i class="far fa-copy"></i></span>
-                                    </span>
                                 </dd>
 
                                 {% if pricing.days_to_expire %}
-                                    <dt>{% translate "Expiration:" %}</dt>
-                                    <dd>{{ pricing.days_to_expire }} {% translate "days" %} ({{ expires_on|date:'Y-m-d' }})</dd>
+                                    <dt class="col-xl-4 mb-xl-2">{% translate "Expiration:" %}</dt>
+                                    <dd class="col-xl-8">{{ pricing.days_to_expire }} {% translate "days" %} ({{ expires_on|date:'Y-m-d' }})</dd>
                                 {% endif %}
 
                                 {% if pricing.days_to_complete %}
-                                    <dt>{% translate "Days to complete:" %}</dt>
-                                    <dd>
+                                    <dt class="col-xl-4 mb-xl-2">{% translate "Days to complete:" %}</dt>
+                                    <dd class="col-xl-8">
                                         {{ pricing.days_to_complete|default_if_none:"-" }}
                                         <span class="copy_to_clipboard" data-clipboard-text="{{ pricing.days_to_complete }}">
                                             &nbsp;&nbsp;<i class="far fa-copy"></i></span>
-                                        </span>
                                     </dd>
                                 {% endif %}
 
                                 {% if pricing.requires_volume %}
-                                    <dt>{% translate "Volume:" %}</dt>
-                                    <dd>
+                                    <dt class="col-xl-4 mb-xl-2">{% translate "Volume:" %}</dt>
+                                    <dd class="col-xl-8">
                                         {{ volume|formatnumber:"0"|default_if_none:"???" }}
                                         &nbsp;{% translate "m3" %}
                                     </dd>
                                 {% endif %}
 
-                                <hr>
-                                {% translate "Note that this route is bidirectional, so Location and Destination can be switched." %}
                             </dl>
+
+                            {% if pricing.is_bidirectional %}
+                                <hr>
+                                <p class="mb-0">
+                                    {% translate "Note that this route is bidirectional, so Location and Destination can be switched." %}
+                                </p>
+                            {% endif %}
 
                         {% else %}
                             <p class="text-muted">{% translate "No price calculated yet" %}</p>

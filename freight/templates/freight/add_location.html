@@ -4,13 +4,13 @@
 {% load django_bootstrap5 %}
 
 {% block details %}
-    <form class="form" action="{% url 'freight:add_location_2' %}" method="POST">
+    <form action="{% url 'freight:add_location_2' %}" method="POST">
         {% csrf_token %}
         {% bootstrap_form form %}
-        <button class="btn btn-success btn-block" type="submit">
+        <button class="btn btn-success" type="submit">
             {% translate "Add / Update Location" %}
         </button>
-        <p class="text-muted">
+        <p class="text-muted mt-3">
             {% blocktranslate %}Accessing structures with token from {{ token_char_name }}{% endblocktranslate %}
         </p>
     </form>

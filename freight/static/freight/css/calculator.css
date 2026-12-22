@@ -1,29 +1,3 @@
-@media all {
-
-    /* dl styling */
-    dl {
-        width: 100%;
-        overflow: hidden;
-        padding: 0;
-    }
-
-    dt {
-        float: left;
-        width: 30%;
-        /* adjust the width; make sure the total of both is 100% */
-        padding: 0;
-        /*margin-bottom: 1em;*/
-    }
-
-    dd {
-        float: left;
-        width: 70%;
-        /* adjust the width; make sure the total of both is 100% */
-        padding: 0;
-        /*margin-bottom: 1em;*/
-    }
-
-    .copy_to_clipboard:hover {
-        cursor: pointer;
-    }
+.copy_to_clipboard:hover {
+    cursor: pointer;
 }
