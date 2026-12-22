@@ -39,7 +39,7 @@
                 <!-- Route -->
                 <div role="tabpanel" class="tab-pane active" id="routes">
                     <div class="table-responsive">
-                        <table class="table table-striped table-width-fix" id="tab_routes">
+                        <table class="table table-striped w-100" id="tab_routes">
                             <thead>
                                 <tr>
                                     <th>{% translate "Name" %}</th>
@@ -70,7 +70,7 @@
                 <!-- Pilots -->
                 <div role="tabpanel" class="tab-pane" id="pilots">
                     <div class="table-responsive">
-                        <table class="table table-striped table-width-fix" id="tab_pilots">
+                        <table class="table table-striped w-100" id="tab_pilots">
                             <thead>
                                 <tr>
                                     <th>{% translate "Name" %}</th>
@@ -100,7 +100,7 @@
                 <div role="tabpanel" class="tab-pane" id="pilot_corporations">
                     <div class="table-responsive">
                         <table
-                            class="table table-striped table-width-fix"
+                            class="table table-striped w-100"
                             id="tab_pilot_corporations">
                             <thead>
                                 <tr>
@@ -131,7 +131,7 @@
                 <div role="tabpanel" class="tab-pane" id="customers">
                     <div class="table-responsive">
                         <table
-                            class="table table-striped table-width-fix"
+                            class="table table-striped w-100"
                             id="tab_customers">
                             <thead>
                                 <tr>
@@ -336,7 +336,6 @@
 {% block extra_css %}
     {% include 'bundles/datatables-css-bs5.html' %}
 
-    <link href="{% static 'freight/css/kalkoken.css' %}" type="text/css" rel="stylesheet" />
     <link
         href="{% static 'freight/css/statistics.css' %}"
         type="text/css"
