@@ -21,13 +21,15 @@ classifiers = [
     "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
     "Topic :: Internet :: WWW/HTTP",
     "Topic :: Internet :: WWW/HTTP :: Dynamic Content",
 ]
 dependencies = [
     "allianceauth>=4,<6",
-    "allianceauth-app-utils>=1.33.2",
-    "dhooks-lite>=1.1.0",
+    "allianceauth-app-utils>=1.35",
+    "dhooks-lite>=2.1",
     "django-esi>=8,<11",
     "django-navhelper",
 ]
