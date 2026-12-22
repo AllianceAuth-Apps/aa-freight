@@ -33,7 +33,7 @@ from .models import Contract, ContractHandler, EveEntity, Location, Pricing
 
 logger = get_extension_logger(__name__)
 
-ADD_LOCATION_TOKEN_TAG = "freight_add_location_token"
+ADD_LOCATION_TOKEN_TAG = "freight_add_location_token"  # noqa: S105
 
 
 def add_common_context(request, context: dict) -> dict:
@@ -48,12 +48,10 @@ def add_common_context(request, context: dict) -> dict:
         "{setup} {operation_mode}", setup=setup_str, operation_mode=my_mode
     )
     new_context = {
-        **{
-            "app_title": FREIGHT_APP_NAME,
-            "pending_all_count": Contract.objects.all().pending_count(),
-            "pending_user_count": pending_user_count,
-            "setup_contract_handler_label": button_label,
-        },
+        "app_title": FREIGHT_APP_NAME,
+        "pending_all_count": Contract.objects.all().pending_count(),
+        "pending_user_count": pending_user_count,
+        "setup_contract_handler_label": button_label,
         **context,
     }
     return new_context
@@ -219,7 +217,7 @@ def calculator(request, pricing_pk=None):
         collateral = None
     else:
         form = CalculatorForm(request.POST)
-        request.POST._mutable = True  # pylint: disable=protected-access
+        request.POST._mutable = True
         pricing_pk = form.data.get("pricing")
         pricing = Pricing.objects.get_or_default(pricing_pk)
         volume, collateral, price = form.get_calculated_data(pricing)
@@ -561,17 +559,16 @@ def statistics_customer_data(request):
         )
         .annotate(volume=Sum("contracts_issuer__volume", filter=finished_contracts))
     )
-    totals = []
-    for customer in customer_totals:
-        if customer.contracts_count > 0:
-            totals.append(
-                {
-                    "name": customer.character_name,
-                    "corporation": customer.corporation_name,
-                    "contracts": customer.contracts_count,
-                    "rewards": customer.rewards,
-                    "collaterals": customer.collaterals,
-                    "volume": customer.volume,
-                }
-            )
+    totals = [
+        {
+            "name": customer.character_name,
+            "corporation": customer.corporation_name,
+            "contracts": customer.contracts_count,
+            "rewards": customer.rewards,
+            "collaterals": customer.collaterals,
+            "volume": customer.volume,
+        }
+        for customer in customer_totals
+        if customer.contracts_count > 0
+    ]
     return JsonResponse({"data": totals})

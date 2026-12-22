@@ -17,7 +17,7 @@ def create_contract_handler(**kwargs):
 
 @deprecated("Replaced by `ContractFactory`")
 def create_contract(**kwargs):
-    contract_id = int(dt.datetime.now().timestamp())
+    contract_id = int(now().timestamp())
     params = {
         "contract_id": contract_id,
         "collateral": 1_000_000_000,

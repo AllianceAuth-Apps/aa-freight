@@ -3,7 +3,6 @@
 import hashlib
 import json
 from datetime import timedelta
-from typing import List
 
 from django.conf import settings
 from django.core.serializers.json import DjangoJSONEncoder
@@ -36,7 +35,7 @@ from freight.providers import esi
 logger = get_extension_logger(__name__)
 
 
-class Freight(models.Model):
+class Freight(models.Model):  # noqa: DJ008
     """Meta model for global app permissions"""
 
     class Meta:
@@ -194,7 +193,7 @@ class ContractHandler(models.Model):
             "Global modifier for price per volume in percent, e.g. 2.5 = +2.5%"
         ),
     )
-    version_hash = models.CharField(
+    version_hash = models.CharField(  # noqa: DJ001
         max_length=32,
         null=True,
         default=None,
@@ -239,7 +238,7 @@ class ContractHandler(models.Model):
     #     return msg[0][1] if len(msg) > 0 else "Undefined error"
 
     @classmethod
-    def get_esi_scopes(cls) -> List[str]:
+    def get_esi_scopes(cls) -> list[str]:
         """Return list of required ESI scopes to fetch contracts."""
         return [
             "esi-contracts.read_corporation_contracts.v1",
@@ -364,14 +363,14 @@ class ContractHandler(models.Model):
 
         # determine if contracts have changed by comparing their hashes
         new_version_hash = hashlib.md5(
-            json.dumps(contracts, cls=DjangoJSONEncoder).encode("utf-8")
+            json.dumps(contracts, cls=DjangoJSONEncoder).encode("utf-8"),
+            usedforsecurity=False,
         ).hexdigest()
         if force_sync or new_version_hash != self.version_hash:
             self._store_contract_from_esi(contracts, new_version_hash, token)
         else:
             logger.info("%s: Contracts are unchanged.", self)
 
-    # pylint: disable = no-member
     def _store_contract_from_esi(
         self, contracts: list, new_version_hash: str, token: Token
     ) -> None:
@@ -387,11 +386,7 @@ class ContractHandler(models.Model):
                     logger.exception(
                         "%s: A HTTP error ocurred while trying to store contract: %s",
                         self,
-                        (
-                            contract["contract_id"]
-                            if "contract_id" in contract
-                            else "Unknown"
-                        ),
+                        contract.get("contract_id", "Unknown"),
                     )
 
         self.contracts.update_pricing()

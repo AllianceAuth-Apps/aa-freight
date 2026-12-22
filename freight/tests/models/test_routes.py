@@ -43,9 +43,7 @@ class TestLocation(NoSocketsTestCase):
 
     def test_repr(self):
         expected = (
-            f"Location(pk={self.amamake.pk}, "
-            "name='Amamake - 3 Time Nearly AT "
-            "Winners')"
+            f"Location(pk={self.amamake.pk}, name='Amamake - 3 Time Nearly AT Winners')"
         )
         self.assertEqual(repr(self.amamake), expected)
 

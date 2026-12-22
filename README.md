@@ -84,9 +84,9 @@ Configure your AA settings (`local.py`) as follows:
 
    ```python
    # settings for freight
-   CELERYBEAT_SCHEDULE['freight_run_contracts_sync'] = {
-       'task': 'freight.tasks.run_contracts_sync',
-       'schedule': 600,
+   CELERYBEAT_SCHEDULE["freight_run_contracts_sync"] = {
+       "task": "freight.tasks.run_contracts_sync",
+       "schedule": 600,
    }
    ```
 

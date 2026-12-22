@@ -1,3 +1,5 @@
+"""Models for Freight."""
+
 from .contract_handlers import ContractHandler, EveEntity, Freight
 from .contracts import Contract, ContractCustomerNotification
 from .routes import Location, Pricing

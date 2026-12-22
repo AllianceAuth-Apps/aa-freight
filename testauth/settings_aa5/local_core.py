@@ -84,6 +84,6 @@ FREIGHT_DISCORD_WEBHOOK_URL = "https://www.example.com/discord/webhook_1"
 FREIGHT_DISCORD_CUSTOMERS_WEBHOOK_URL = "https://www.example.com/discord/webhook_2"
 
 # Workaround for fixing the "Missing staticfiles manifest entry" bug in tests
-STORAGES["staticfiles"][
-    "BACKEND"
-] = "django.contrib.staticfiles.storage.StaticFilesStorage"
+STORAGES["staticfiles"]["BACKEND"] = (
+    "django.contrib.staticfiles.storage.StaticFilesStorage"
+)

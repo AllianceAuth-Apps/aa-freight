@@ -1,10 +1,7 @@
 """Contract models."""
 
-# pylint: disable = import-outside-toplevel, ungrouped-imports
-
 import json
 from datetime import timedelta
-from typing import List, Optional, Set
 from urllib.parse import urljoin
 
 import dhooks_lite
@@ -42,7 +39,7 @@ from .routes import Location, Pricing
 if "discord" in app_labels():
     from allianceauth.services.modules.discord.models import DiscordUser
 else:
-    DiscordUser = None  # pylint: disable=invalid-name
+    DiscordUser = None
 
 try:
     from discordproxy.client import DiscordClient
@@ -73,7 +70,7 @@ class Contract(models.Model):
         REVERSED = "reversed", _("reversed")
 
         @classmethod
-        def completed(cls) -> Set["Contract.Status"]:
+        def completed(cls) -> set["Contract.Status"]:
             """Return status representing a completed contract."""
             return {
                 cls.FINISHED_ISSUER,
@@ -87,7 +84,7 @@ class Contract(models.Model):
             }
 
         @classmethod
-        def for_customer_notification(cls) -> Set["Contract.Status"]:
+        def for_customer_notification(cls) -> set["Contract.Status"]:
             """Return status relevant for custom notification."""
             return {cls.OUTSTANDING, cls.IN_PROGRESS, cls.FINISHED, cls.FAILED}
 
@@ -166,7 +163,7 @@ class Contract(models.Model):
         verbose_name=_("issuer"),
         related_name="contracts_issuer",
     )
-    issues = models.TextField(
+    issues = models.TextField(  # noqa: DJ001
         default=None,
         null=True,
         blank=True,
@@ -195,7 +192,7 @@ class Contract(models.Model):
         db_index=True,
         verbose_name=_("status"),
     )
-    title = models.CharField(
+    title = models.CharField(  # noqa: DJ001
         max_length=100,
         default=None,
         null=True,
@@ -276,7 +273,7 @@ class Contract(models.Model):
 
     @property
     def acceptor_name(self) -> str:
-        "returns the name of the acceptor character or corporation or None"
+        """returns the name of the acceptor character or corporation or None"""
 
         if self.acceptor:
             name = self.acceptor.character_name
@@ -287,7 +284,7 @@ class Contract(models.Model):
 
         return name
 
-    def get_price_check_issues(self, pricing: Pricing) -> Optional[List[str]]:
+    def get_price_check_issues(self, pricing: Pricing) -> list[str] | None:
         """Return list of pricing issues."""
         return pricing.get_contract_price_check_issues(
             self.volume, self.collateral, self.reward
@@ -560,7 +557,7 @@ class Contract(models.Model):
                 )
 
             case _:
-                raise NotImplementedError()
+                raise NotImplementedError
 
         return contents
 

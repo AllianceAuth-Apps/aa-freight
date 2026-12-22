@@ -32,10 +32,10 @@ Please update your configuration for the periodic tasks in your local settings f
 The new configuration is:
 
 ```python
-CELERYBEAT_SCHEDULE['freight_run_contracts_sync'] = {
-       'task': 'freight.tasks.run_contracts_sync',
-       'schedule': 600,
-   }
+CELERYBEAT_SCHEDULE["freight_run_contracts_sync"] = {
+    "task": "freight.tasks.run_contracts_sync",
+    "schedule": 600,
+}
 ```
 
 ### Changed
@@ -72,10 +72,10 @@ Please update your configuration for the periodic tasks in your local settings f
 The new configuration is:
 
 ```py
-CELERYBEAT_SCHEDULE['freight_run_contracts_sync'] = {
-       'task': 'freight.tasks.run_contracts_sync',
-       'schedule': 600,
-   }
+CELERYBEAT_SCHEDULE["freight_run_contracts_sync"] = {
+    "task": "freight.tasks.run_contracts_sync",
+    "schedule": 600,
+}
 ```
 
 ### Changed

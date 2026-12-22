@@ -2,12 +2,11 @@
 
 from __future__ import annotations
 
-# pylint: disable = missing-class-docstring, import-outside-toplevel, redefined-builtin
 import json
 from datetime import datetime
 from http import HTTPStatus
 from time import sleep
-from typing import TYPE_CHECKING, Any, Tuple
+from typing import TYPE_CHECKING, Any
 
 from django.contrib.auth.models import User
 from django.db import models, transaction
@@ -34,7 +33,7 @@ if TYPE_CHECKING:
 logger = get_extension_logger(__name__)
 
 
-class PricingManager(models.Manager):
+class PricingManager(models.Manager):  # noqa: D101
     def get_queryset(self) -> models.QuerySet:
         """:private:"""
         return super().get_queryset().select_related("start_location", "end_location")
@@ -49,7 +48,7 @@ class PricingManager(models.Manager):
             return pricing_qs.first()
         return pricing
 
-    def get_or_default(self, pk: int = None):
+    def get_or_default(self, pk: int | None = None):
         """Return the pricing for given pk if found else default pricing."""
         if not pk:
             return self.get_default()
@@ -60,13 +59,13 @@ class PricingManager(models.Manager):
             return self.get_default()
 
 
-class LocationManager(models.Manager):
+class LocationManager(models.Manager):  # noqa: D101
     STATION_ID_START = 60000000
     STATION_ID_END = 69999999
 
     def get_or_create_esi(
         self, token: Token, location_id: int, add_unknown: bool = True
-    ) -> Tuple[Any, bool]:
+    ) -> tuple[Any, bool]:
         """gets or creates location object with data fetched from ESI"""
         from .models import Location
 
@@ -81,7 +80,7 @@ class LocationManager(models.Manager):
 
     def update_or_create_esi(
         self, token: Token, location_id: int, add_unknown: bool = True
-    ) -> Tuple[Any, bool]:
+    ) -> tuple[Any, bool]:
         """updates or creates location object with data fetched from ESI"""
         from .models import Location
 
@@ -130,8 +129,8 @@ class LocationManager(models.Manager):
         )
 
 
-class EveEntityManager(models.Manager):
-    def get_or_create_esi(self, *, id: int) -> Tuple[Any, bool]:
+class EveEntityManager(models.Manager):  # noqa: D101
+    def get_or_create_esi(self, *, id: int) -> tuple[Any, bool]:
         """gets or creates entity object with data fetched from ESI"""
         from .models import EveEntity
 
@@ -141,7 +140,7 @@ class EveEntityManager(models.Manager):
         except EveEntity.DoesNotExist:
             return self.update_or_create_esi(id=id)
 
-    def update_or_create_esi(self, *, id: int) -> Tuple[Any, bool]:
+    def update_or_create_esi(self, *, id: int) -> tuple[Any, bool]:
         """updates or creates entity object with data fetched from ESI"""
         objs = esi.client.Universe.PostUniverseNames(body=[id]).result(use_etag=False)
 
@@ -158,7 +157,7 @@ class EveEntityManager(models.Manager):
         )
 
 
-class ContractQuerySet(models.QuerySet):
+class ContractQuerySet(models.QuerySet):  # noqa: D101
     def pending_count(self) -> int:
         """Returns the number of pending contracts."""
         return (
@@ -277,10 +276,10 @@ class ContractQuerySet(models.QuerySet):
 # TODO: Add handling for optional values, e.g. collateral
 
 
-class ContractManagerBase(models.Manager):
+class ContractManagerBase(models.Manager):  # noqa: D101
     def update_or_create_from_dict(
         self, handler: Any, contract: dict, token: Token
-    ) -> Tuple[Any, bool]:
+    ) -> tuple[Any, bool]:
         """Updates or create a contract from dict."""
         # validate types
         self._ensure_datetime_type_or_none(contract, "date_accepted")
@@ -289,13 +288,9 @@ class ContractManagerBase(models.Manager):
         self._ensure_datetime_type_or_none(contract, "date_issued")
         acceptor, acceptor_corporation = self._identify_contracts_acceptor(contract)
         issuer_corporation, issuer = self._identify_contracts_issuer(contract)
-        date_accepted = (
-            contract["date_accepted"] if "date_accepted" in contract else None
-        )
-        date_completed = (
-            contract["date_completed"] if "date_completed" in contract else None
-        )
-        title = contract["title"] if "title" in contract else None
+        date_accepted = contract.get("date_accepted")
+        date_completed = contract.get("date_completed")
+        title = contract.get("title")
         start_location, end_location = self._identify_locations(contract, token)
         obj, created = self.update_or_create(
             handler=handler,
