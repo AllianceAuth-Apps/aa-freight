@@ -30,7 +30,6 @@ dependencies = [
     "dhooks-lite>=1.1.0",
     "django-esi>=8,<11",
     "django-navhelper",
-    "typing_extensions",
 ]
 [project.optional-dependencies]
 test = ["coverage", "factory_boy>=3.3,<4", "pook>=2.2"]
