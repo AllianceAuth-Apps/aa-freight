@@ -16,7 +16,7 @@
 
         <li class="nav-item">
             <a class="nav-link {% navactive request 'freight:contract_list_user' %}" href="{% url 'freight:contract_list_user' %}">
-                {% translate "My Contract" %}s&nbsp;
+                {% translate "My Contracts" %}&nbsp;
                 {% if pending_user_count > 0 %}
                     <span class="badge text-bg-secondary">{{ pending_user_count }}</span>
                 {% endif %}

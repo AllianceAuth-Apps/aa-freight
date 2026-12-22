@@ -128,7 +128,7 @@ def contract_list_data(request, category: str) -> JsonResponse:
         contracts_data.append(
             {
                 "contract_id": contract.contract_id,
-                "status": str(contract.status),
+                "status": contract.get_status_display(),
                 "start_location": {
                     "display": start_location_html,
                     "sort": contract.start_location.name,
@@ -409,7 +409,7 @@ def add_location_2(request):
 def statistics(request):
     """View for rendering the statistics page."""
     context = {
-        "page_title": "Statistics",
+        "page_title": __("Statistics"),
         "max_days": FREIGHT_STATISTICS_MAX_DAYS,
     }
     return render(
