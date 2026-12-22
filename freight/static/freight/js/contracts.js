@@ -1,8 +1,41 @@
 "use strict";
 
+/**
+ * Mark a table row with the state of its contract, e.g. as createdRow callback.
+ * @param {HTMLElement} row Table row
+ * @param {object} data Row data with is_in_progress, is_failed and is_completed
+ */
+function markContractRow(row, data) {
+    if (data.is_in_progress) {
+        row.classList.add("contract-in-progress");
+    } else if (data.is_failed) {
+        row.classList.add("contract-failed");
+    } else if (data.is_completed) {
+        row.classList.add("contract-completed");
+    }
+}
+
+/**
+ * Create a DataTables renderer for datetimes, which wraps only between date and time.
+ * @returns Render function
+ */
+function createDateTimeRenderer() {
+    const render = $.fn.dataTable.render.moment;
+    const renderPlain = render(moment.ISO_8601, "YYYY-MMM-DD HH:mm");
+    const renderDisplay = render(
+        moment.ISO_8601,
+        '[<span class="text-nowrap">]YYYY-MMM-DD[</span>] HH:mm'
+    );
+    return function (data, type, row) {
+        // Search and sort must not see the HTML
+        const renderer = type === "display" ? renderDisplay : renderPlain;
+        return renderer(data, type, row);
+    };
+}
+
 /** Create a dataTable object for a contracts table. */
 function createContractsDataTable(tab_name, view_url) {
-    const DATETIME_FORMAT_2 = "YYYY-MMM-DD HH:mm";
+    const renderDateTime = createDateTimeRenderer();
     const columns = [
         { data: "status" },
         {
@@ -34,25 +67,16 @@ function createContractsDataTable(tab_name, view_url) {
         { data: "pricing_check" },
         {
             data: "date_issued",
-            render: $.fn.dataTable.render.moment(
-                moment.ISO_8601,
-                DATETIME_FORMAT_2
-            ),
+            render: renderDateTime,
         },
         {
             data: "date_expired",
-            render: $.fn.dataTable.render.moment(
-                moment.ISO_8601,
-                DATETIME_FORMAT_2
-            ),
+            render: renderDateTime,
         },
         { data: "issuer" },
         {
             data: "date_accepted",
-            render: $.fn.dataTable.render.moment(
-                moment.ISO_8601,
-                DATETIME_FORMAT_2
-            ),
+            render: renderDateTime,
         },
         { data: "acceptor" },
 
@@ -84,15 +108,6 @@ function createContractsDataTable(tab_name, view_url) {
         bootstrap_version: 5,
         autoSize: false,
     };
-    const createdRow = function (row, data, dataIndex) {
-        if (data["is_in_progress"]) {
-            $(row).addClass("info");
-        } else if (data["is_failed"]) {
-            $(row).addClass("warning");
-        } else if (data["is_completed"]) {
-            $(row).addClass("success");
-        }
-    };
     $("#" + tab_name).DataTable({
         ajax: {
             url: view_url,
@@ -103,6 +118,6 @@ function createContractsDataTable(tab_name, view_url) {
         columnDefs: columnDefs,
         order: order,
         filterDropDown: filterDropDown,
-        createdRow: createdRow,
+        createdRow: markContractRow,
     });
 }

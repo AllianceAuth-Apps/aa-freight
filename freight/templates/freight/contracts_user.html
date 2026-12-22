@@ -10,7 +10,7 @@
         <li class="nav-item" role="presentation">
             <button class="nav-link active" data-bs-target="#active_contracts" aria-controls="active_contracts" role="tab" data-bs-toggle="tab">
                 {{ user_name }}
-            </a>
+            </button>
         </li>
     </ul>
 
@@ -21,12 +21,10 @@
                     {% include "freight/partials/contract_table.html" with tab_name="tab_user_contracts" %}
                 </div>
             </div>
+
+            {% include "freight/partials/contracts_legend.html" %}
         </div>
     </div>
-
-    {% include "freight/partials/contracts_legend.html" %}
-
-
 {% endblock %}
 
 {% block extra_javascript %}

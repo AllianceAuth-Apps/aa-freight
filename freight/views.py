@@ -201,7 +201,11 @@ def _fetch_pricing_infos(contract):
         pricing_check = icon_html
     else:
         route_name = ""
-        pricing_check = "-"
+        pricing_check = format_html(
+            '<span class="{}"><i class="fas fa-minus" title="{}"></i></span>',
+            "text-secondary",
+            __("No pricing found for this route"),
+        )
     return route_name, pricing_check
 
 

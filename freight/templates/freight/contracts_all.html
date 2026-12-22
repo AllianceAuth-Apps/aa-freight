@@ -29,12 +29,10 @@
                     {% include "freight/partials/contract_table.html" with tab_name="tab_all_contracts" %}
                 </div>
             </div>
+
+            {% include "freight/partials/contracts_legend.html" %}
         </div>
     </div>
-
-    {% include "freight/partials/contracts_legend.html" %}
-
-
 {% endblock %}
 
 {% block extra_javascript %}

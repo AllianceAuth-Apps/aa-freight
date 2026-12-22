@@ -1,20 +1,15 @@
 {% load i18n %}
 
-<p class="text-muted">
-    {% translate "Contract check:" %}
-    <span class="glyphicon glyphicon-ok" aria-hidden="true"></span> {% translate "OK" %} |
-    <span class="glyphicon glyphicon-warning-sign" aria-hidden="true"></span> {% translate "Errors" %} |
-    {% translate "If they are errors you find them in the tooltip of icon" %} |
-    <strong>-</strong> {% translate "No contract check performed" %}
+<p class="text-muted mt-3 mb-1">
+    <span class="legend-item contract-legend contract-in-progress">{% translate "In progress" %}</span>
+    <span class="legend-item contract-legend contract-failed">{% translate "Failed" %}</span>
+    <span class="legend-item contract-legend contract-completed">{% translate "Completed" %}</span>
 </p>
-<p class="text-muted">
-    {% translate "Notes:" %}
-    <span class="glyphicon glyphicon-envelope" aria-hidden="true"></span>
-    {% translate "If icon is shown you can hover with the mouse over it to see the notes." %}
+<p class="text-muted mb-1">
+    <span class="legend-item"><i class="far fa-envelope" aria-hidden="true"></i> {% translate "Notes (hover to see)" %}</span>
 </p>
-<p class="text-muted">
-    {% translate "Color code:" %}
-    <span class="text-info">{% translate "In Progress" %}</span> |
-    <span class="text-warning">{% translate "failed" %}</span> |
-    <span class="text-success">{% translate "completed" %}</span>
+<p class="text-muted mb-0">
+    <span class="legend-item"><i class="fas fa-check text-success" aria-hidden="true"></i> {% translate "Contract check passed" %}</span>
+    <span class="legend-item"><i class="fas fa-exclamation-triangle text-danger" aria-hidden="true"></i> {% translate "Contract check found errors (hover to see)" %}</span>
+    <span class="legend-item"><i class="fas fa-minus text-secondary" aria-hidden="true"></i> {% translate "Not checked" %}</span>
 </p>
