@@ -1,295 +1,295 @@
-# Freight for Alliance Auth
+<div align="center">
 
-An Alliance Auth app for running a freight service.
+<h1>Freight</h1>
 
 [![release](https://img.shields.io/pypi/v/aa-freight?label=release)](https://pypi.org/project/aa-freight/)
 [![python](https://img.shields.io/pypi/pyversions/aa-freight)](https://pypi.org/project/aa-freight/)
-[![django](https://img.shields.io/pypi/djversions/aa-freight?label=django)](https://pypi.org/project/aa-freight/)
+[![alliance auth](https://img.shields.io/badge/alliance_auth-4.x_%7C_5.x-blue)](https://gitlab.com/allianceauth/allianceauth)
 [![CI/CD](https://github.com/AllianceAuth-Apps/aa-freight/actions/workflows/ci-cd.yaml/badge.svg)](https://github.com/AllianceAuth-Apps/aa-freight/actions/workflows/ci-cd.yaml)
 [![codecov](https://codecov.io/github/AllianceAuth-Apps/aa-freight/graph/badge.svg?token=2SItpjDnGw)](https://codecov.io/github/AllianceAuth-Apps/aa-freight)
-[![license](https://img.shields.io/badge/license-MIT-green)](https://github.com/AllianceAuth-Apps/aa-freight#MIT-1-ov-file)
-[![pre-commit](https://img.shields.io/badge/pre--commit-enabled-brightgreen?logo=pre-commit&logoColor=white)](https://github.com/pre-commit/pre-commit)
-[![Code style: black](https://img.shields.io/badge/code%20style-black-000000.svg)](https://github.com/psf/black)
-[![chat](https://img.shields.io/discord/790364535294132234)](https://discord.gg/zmh52wnfvM)
 
-## Contents
+Run a freight service for your alliance or corporation.<br>
+Built for Alliance Auth.
 
-- [Overview](#overview)
-- [Key Features](#key-features)
-- [Screenshots](#screenshots)
-- [Installation](#installation)
-- [Updating](#updating)
-- [Settings](#settings)
-- [Permissions](#permissions)
-- [User Guide](#user-guide)
-- [Change Log](CHANGELOG.md)
+**[Installation](#installation)** · **[User Guide](#user-guide)** · **[Discord](https://discord.gg/zmh52wnfvM)**
 
-## Overview
+<img src="https://raw.githubusercontent.com/AllianceAuth-Apps/aa-freight/main/assets/calculator.png" width="700" alt="Freight reward calculator">
+<br><br>
 
-Freight is an [Alliance Auth](https://gitlab.com/allianceauth/allianceauth) (AA) app that helps running a central freight service for an alliance or corporation. It allows different modes of operation that support the most common approaches a central freight service is setup. (e.g. for alliance members only or run by a corporation outside the alliance)
+</div>
 
-## Key Features
+## Features
 
-Freight offers the following main features:
+- **Reward calculator**: Calculate the correct reward for a courier contract and copy the values into the game
+- **Flexible pricing**: Define any number of routes, each with its own pricing for one or both directions, and adjust the volume prices of many routes at once
+- **Contract lists**: Pilots see all contracts of the freight service, and customers see the status of their own
+- **Contract check**: See at a glance whether a contract complies with the pricing of its route
+- **Discord notifications**: Inform pilots about new contracts, and customers about the status of their contracts and any issues
+- **Statistics**: See the key figures for your routes, pilots, pilot corporations and customers
+- **Operation modes**: Run the service for your alliance or your corporation only, or open it to everyone
+- **Languages**: Available in English and Russian, and partly in German
 
-- Reward calculator allowing members to easily calculate the correct reward for their a courier contract
-- Page showing the list of currently outstanding courier contracts incl. an indicator if the contract is compliant with the pricing for the respective route ("contract check")
-- Multiple routes can be defined, each with its own pricing.
-- It's possible to have the same pricing for both directions, or to have different pricings for each direction of the same route.
-- Automatic notifications to freight pilots on Discord informing them about new courier contracts
-- Automatic notifications to contract issuers on Discord informing them about the developing status of their contract or potentially issues
-- Contract issuer can always check the current status of his courier contracts
-- Statistics page showing key performance metrics for routes, pilots, customers
-- Language support for English 🇺🇸 and German 🇩🇪
+> [!NOTE]
+> Freight is an app for [Alliance Auth](https://gitlab.com/allianceauth/allianceauth), the popular community platform for managing EVE Online groups. You need a running Alliance Auth installation to use it.
 
-## Screenshots
+All contracts | Discord notification
+:--: | :--:
+[![All contracts](https://raw.githubusercontent.com/AllianceAuth-Apps/aa-freight/main/assets/all_contracts.png)](https://raw.githubusercontent.com/AllianceAuth-Apps/aa-freight/main/assets/all_contracts.png) | [![Discord notification](https://raw.githubusercontent.com/AllianceAuth-Apps/aa-freight/main/assets/discord_notification.png)](https://raw.githubusercontent.com/AllianceAuth-Apps/aa-freight/main/assets/discord_notification.png)
+**Route statistics** | **Pilot statistics**
+[![Route statistics](https://raw.githubusercontent.com/AllianceAuth-Apps/aa-freight/main/assets/statistics_routes.png)](https://raw.githubusercontent.com/AllianceAuth-Apps/aa-freight/main/assets/statistics_routes.png) | [![Pilot statistics](https://raw.githubusercontent.com/AllianceAuth-Apps/aa-freight/main/assets/statistics_pilots.png)](https://raw.githubusercontent.com/AllianceAuth-Apps/aa-freight/main/assets/statistics_pilots.png)
 
-### Reward Calculator
+*All contracts and statistics shown are fake.*
 
-![calculator](https://i.imgur.com/h9BZG4D.png)
+### Limitations
 
-### Contract List
+- **One organization**: You can run the freight service for one alliance or corporation only, because the app supports a single contract handler
+- **Pre-defined routes**: The app only supports pricing for routes that you have defined. It can't calculate a reward for any other route, e.g. based on the distance.
 
-![contract list](https://i.imgur.com/aJc6dwG.png)
+### Related apps
 
-### Discord Notification
-
-![notification](https://i.imgur.com/ynWnW0o.png)
+- [Discord Proxy](https://github.com/AllianceAuth-Apps/discordproxy): Send customer notifications as direct messages on Discord
 
 ## Installation
 
-### 1 - Install app
+### Step 1 - Check prerequisites
 
-Install into your Alliance Auth virtual environment from PyPI:
+To send customer notifications, you need the Discord service of Alliance Auth. All other features work without it.
+
+### Step 2 - Install app
+
+Make sure you are in the virtual environment (venv) of your Alliance Auth installation. Then install the newest release from PyPI:
 
 ```bash
 pip install aa-freight
 ```
 
-### 2 - Update Eve Online app
+### Step 3 - Update EVE Online app
 
-Update the Eve Online app used for authentication in your AA installation to include the following scopes:
+Add these scopes to the EVE Online app that your Alliance Auth installation uses for authentication:
 
-```plain
-esi-universe.read_structures.v1
+```text
 esi-contracts.read_corporation_contracts.v1
+esi-universe.read_structures.v1
 ```
 
-### 3 - Configure AA settings
+### Step 4 - Configure settings
 
-Configure your AA settings (`local.py`) as follows:
+Add `'freight'` to `INSTALLED_APPS`.
 
-- Add `'freight'` to `INSTALLED_APPS`
-- Add these lines add to bottom of your settings file:
+Add the following lines to your `local.py` to enable the periodic task:
 
-   ```python
-   # settings for freight
-   CELERYBEAT_SCHEDULE["freight_run_contracts_sync"] = {
-       "task": "freight.tasks.run_contracts_sync",
-       "schedule": 600,
-   }
-   ```
-
-If you want to setup notifications for Discord you can now also add the required settings. Check out section **Settings** for details.
-
-### 3a - Celery setup
-
-This app uses celery for critical functions like refreshing data from ESI. We strongly recommend to enable the following additional settings for celery workers to enable proper logging and to protect against potential memory leaks:
-
-- To enable logging of celery tasks up to info level: `-l info`
-
-- To automatically restart workers that grow above 256 MB: `--max-memory-per-child 262144`
-
-Here is how an example config would look for workers in your supervisor conf:
-
-```plain
-command=/home/allianceserver/venv/auth/bin/celery -A myauth worker -l info --max-memory-per-child 262144
+```python
+CELERYBEAT_SCHEDULE["freight_run_contracts_sync"] = {
+    "task": "freight.tasks.run_contracts_sync",
+    "schedule": 600,  # 10 minutes
+}
 ```
 
-On Ubuntu you can run `systemctl status supervisor` to see where your supervisor config file is located.
+The default operation mode is for an alliance. If you want to run the service for a corporation, set `FREIGHT_OPERATION_MODE` now. See [Operation modes](#operation-modes) for details.
 
-> [!NOTE]
-> You need to restart the supervisor service itself to activate those changes.
+You can add additional settings if you want to change any defaults or enable Discord notifications. See [Settings](#settings) for the full list.
 
-e.g. on Ubuntu:
+### Step 5 - Finalize installation
 
-```bash
-systemctl restart supervisor
-```
-
-### 4 - Finalize installation into AA
-
-Run migrations & copy static files
+Run migrations & copy static files:
 
 ```bash
 python manage.py migrate
-python manage.py collectstatic
+python manage.py collectstatic --noinput
 ```
 
-Restart your supervisor services for AA
+Restart your supervisor services for Auth.
 
-### 5 - Setup permissions
+### Step 6 - Set up permissions
 
-Now you can access Alliance Auth and setup permissions for your users. See section **Permissions** below for details.
+Give your users access to the app. See [Permissions](#permissions) for details.
 
-### 6 - Setup contract handler
+### Step 7 - Set up the contract handler
 
-Finally you need to set the contract handler with the character that will be used for fetching the corporation or alliance contracts and related structures. Just click on "Set Contract Handler" and add the requested token. Note that only users with the appropriate permission will be able to see and use this function. However, the respective character does not need any special corporation roles. Any corp member will work.
+The contract handler fetches the contracts of your alliance or corporation with the token of one character:
 
-Once a contract handler is set the app will start fetching contracts. Wait a minute and then reload the contract list page to see the result.
+1. Open the app and click the setup button in the top right corner. It is named after your operation mode, e.g. **Setup My Alliance**.
+2. Select the character. It must be your main or one of your alts, and a member of the alliance or corporation. It does not need any corporation roles.
 
-### 7 - Define pricing
+The app then starts to fetch contracts. Wait a minute and reload the contract list to see the result.
 
-Finally go ahead and define the first pricing of a courier route. See section **Pricing** for details.
+### Step 8 - Define a pricing
 
-That's it. The Freight app is fully installed and ready to be used.
+Finally, define your first pricing on the admin site. See [Pricing](#pricing) for details.
 
-### 8 - Setup Discord Proxy (optional)
-
-If you want Freight to send contract updates as direct messages to your users you need to have [Discord Proxy](https://gitlab.com/ErikKalkoken/discordproxy) running. You also need to have Discord Proxy installed in the same Python venv like Freight.
-
-Once Discord Proxy is running just set `FREIGHT_DISCORDPROXY_ENABLED = True` in your local settings to enable this feature.
-
-For details on how to setup Discord Proxy (if you don't have it running already) please see the [installation documentation](https://discordproxy.readthedocs.io/en/latest/operations.html#installation).
+Congratulations! You are now ready to use Freight!
 
 ## Updating
 
-To update your existing installation of Freight first enable your virtual environment.
-
-Then run the following commands from your AA project directory (the one that contains `manage.py`).
-
 ```bash
 pip install -U aa-freight
-```
 
-```bash
 python manage.py migrate
-```
 
-```bash
-python manage.py collectstatic
+python manage.py collectstatic --noinput
 ```
 
 Finally restart your AA supervisor services.
 
-## Settings
-
-Here is a list of available settings for this app. They can be configured by adding them to your AA settings file (`local.py`). If they are not set the defaults are used.
-
-Name|Description|Default
---|--|--
-`DISCORDPROXY_HOST`|Port used to communicate with Discord Proxy.|`localhost`
-`DISCORDPROXY_PORT`|Host used to communicate with Discord Proxy.|`50051`
-`FREIGHT_APP_NAME`|Name of this app as shown in the Auth sidebar, page titles and as default avatar name for notifications.|`Freight`
-`FREIGHT_CONTRACT_SYNC_GRACE_MINUTES`|Sets the number minutes until a delayed sync will be recognized as error.|`30`
-`FREIGHT_DISCORDPROXY_ENABLED`|Whether to use Discord Proxy for sending customer notifications as direct messages. This requires the app Discord Proxy to be setup and running on your system and AA's Discord Services to be enabled.|`False`
-`FREIGHT_DISCORD_AVATAR_NAME`|Will be shown as "user name" instead of what is configured as app name for notifications when defined. Optional.|`None`
-`FREIGHT_DISCORD_CUSTOMERS_WEBHOOK_URL`|Webhook URL for the Discord channel where contract notifications for customers should appear. Optional.|`None`
-`FREIGHT_DISCORD_DISABLE_BRANDING`|Turns off setting the name and avatar url for the webhook. Notifications will be posted by a bot called "Freight" with the logo of your organization as avatar image.|`False`
-`FREIGHT_DISCORD_MENTIONS`|Optional mention string put in front of every notification to create pings.  Typical values are: `@here` or `@everyone`.  You can also mention roles, however you will need to add the role ID for that. The format is: `<@&role_id>` and you can get the role ID by entering `_<@role_name>` in a channel on Discord. See [this link](https://www.reddit.com/r/discordapp/comments/580qib/how_do_i_mention_a_role_with_webhooks/) for details.|`None`
-`FREIGHT_DISCORD_WEBHOOK_URL`|Webhook URL used for the Discord channel where contract notifications for pilots should appear. Optional.|`None`
-`FREIGHT_ESI_TIMEOUT_ENABLED`|Whether ESI requests have a timeout.|`True`
-`FREIGHT_FULL_ROUTE_NAMES`|Show full name of locations in route, e.g on calculator drop down.|`False`
-`FREIGHT_HOURS_UNTIL_STALE_STATUS`|Defines after how many hours the status of a contract is considered to be stale.  Customer notifications will not be sent for a contract status that has become stale. This settings also prevents the app from sending out customer notifications for old contracts.|`24`
-`FREIGHT_NOTIFY_ALL_CONTRACTS`|Send discord notifications about every contract, even if no pricing defined.|`False`
-`FREIGHT_OPERATION_MODE`|Operation mode to use.  Note that switching operation modes requires you to remove the existing contract handler with all its contracts and then setup a new contract handler.|`my_alliance`
-`FREIGHT_STATISTICS_MAX_DAYS`|Sets the number of days that are considered for creating the statistics.|`90`
-
-## Permissions
-
-This is an overview of all permissions used by this app:
-
-Name | Purpose | Code
--- | -- | --
-Can add / update locations | User can add and update Eve Online contract locations, e.g. stations and upwell structures | `add_location`
-Can access this app | Enabling the app for a user. This permission should be enabled for everyone who is allowed to use the app (e.g. Member state) | `basic_access`
-Can setup contract handler | Add or updates the character for syncing contracts. This should be limited to users with admins / leadership privileges. Note that characters need to retain that permission for the update process to continue to function. | `setup_contract_handler`
-Can use the calculator | Enables using the calculator page and the "My Contracts" page. This permission is usually enabled for every user with the member state. | `use_calculator`
-Can view the contracts list | Enables viewing the page with all outstanding courier contracts | `view_contracts`
-Can see statistics | User with this permission can view the statistics page | `view_statistics`
-
 ## User Guide
-
-This chapter explains how to use Freight and some key concepts:
-
-- [Pricing](#pricing)
-- [Adding locations](#adding-locations)
-- [Contract Check](#contract-check)
-- [Operation Mode](#operation-mode)
 
 ### Pricing
 
-A pricing defines a route and the parameters for calculating the price for that route along with some additional information for the users. You can define multiple pricings if you want, but at least one pricing has to be defined for this app to work.
+A pricing defines a route and how the reward for that route is calculated. You need at least one pricing to use the app. Create your pricings on the admin site under **Freight / Pricings**.
 
-Pricing routes are bidirectional by default. For bidirectional pricings courier contracts in both directions are matched against the same pricing. Alternatively pricings can also be defined individually for each direction.
+By default, a pricing applies to both directions of its route. To have different pricings for each direction, create one pricing per direction and turn off "Is bidirectional" for both.
 
-Pricings are defined in the admin section of AA, so you need staff permissions to access it.
-
-Most parameters of a pricing are optional, but you need to define at least one of the four pricing components to create a valid pricing. It's also possible to define a route that does not require a reward by setting "Price base" to 0 and not setting any other pricing components.
-
-All pricing parameters can be found on the admin panel under Pricing, with the exception of the "price per volume modifier", which is a global pricing parameter and therefore property of the ContractHandler.
-
-Parameter | Description | Pricing Functionality
--- | -- | --
-Start Location | Starting station or structure for courier route | -
-End Location | Destination station or structure for courier route | -
-Is Active | Non active pricings will not be used or shown | -
-Is Bidirectional | Wether this pricing shall apply to contracts for both directions of the route or only the specified direction | -
-Price base | Base price in ISK. If this is the only defined pricing component it will be shown as "Fix price" in the calculator. | Pricing component
-Price min | Minimum total price in ISK | Pricing component
-Price per volume | Add-on price per m3 volume in ISK | Pricing component
-Use price per volume modifier | Switch defining if the global price per volume modifier should be used for pricing | Pricing flag
-Price per volume modifier | Global modifier for price per volume in percent.<br>The purpose of this modifier is to be able to compensate for fuel price fluctuations, without having to adjust pricing for many individual routes. When used it will be added to the price per volume. It can be positive and negative, and the resulting price per volume will always be >= 0.<br>e.g. if you have set a price of 200 ISK per m3 on a route, and set the global modifier to 10% then you get 220 ISK per m3 effectively.<br>(defined for ContractHandler) | Pricing modifier
-Price per collateral_percent | Add-on price in % of collateral | Pricing component
-Collateral min | Minimum required collateral in ISK | Validation check
-Collateral max | Maximum allowed collateral in ISK | Validation check
-Volume min | Minimum allowed volume in m3 | Validation check
-Volume max | Maximum allowed volume in m3 | Validation check
-Days to expire | Recommended days for contracts to expire | Info
-Days to complete | Recommended days for contract completion | Info
-Details | Text with additional instructions for using this pricing | Info
-
-### Adding locations
-
-If you are creating a pricing for a new route you may need to first add the locations (stations and/or structures). The easiest way is to create a courier contract between those locations in game and then run contract sync. Those locations will then be added automatically.
-
-Alternatively you can use the "Add Location" feature on the main page of the app. This will require you to provide the respective station or structure eve ID.
-
-> [!TIP]
-> You can get the structure ID of any Upwell structure you have docking rights to by creating a link in-game and then copying that link into a out-of-game text editor. For a detailed guide see [this article](https://wiki.eveuniversity.org/How_to_get_ID#In_game_links) on the Eve Uni wiki.
-
-### Contract Check
-
-The app will automatically check if a newly issued contract complies with the pricing parameters for the respective route. If you want to be notified about all contracts, even without correct pricing, set `FREIGHT_NOTIFY_ALL_CONTRACTS` option to `True`
-
-Compliant contracts will have a green checkmark (✓) in the "Contract Check" column on the contract list. Related notifications on Discord will be colored in green.
-
-Non-compliant contracts will have a red warning sign in the "Contract Check" column on the contract list. And related notifications on Discord will be colored in red. In addition the first customer notification will inform the customer about the issues and ask him to correct the issues.
-
-The following parameters will be checked (if they have been defined):
-
-- reward in contract >= calculated reward
-- volume min <= volume in contract <= volume max
-- collateral min <= collateral in contract <= collateral max
-
-Deviations on "Days to expire" and "Days to complete" are currently not part of the contract check and only used to show the recommended contract parameters in the calculator.
-
-### Operation Mode
-
-The operation mode defines which contracts are processed by the Freight. For example you can define that only contracts assigned to your alliance are processed. Any courier contract that is  not in scope of the configured operation mode will be ignored by the freight app and e.g. not show up in the contract list or generate notifications.
-
-The following operation modes are available:
+A pricing needs at least one of these four price components:
 
 Name | Description
 -- | --
-`'my_alliance'` | courier contracts assigned to configured alliance by an alliance member
-`'my_corporation'` | courier contracts assigned to configured corporation by a corp member
-`'corp_in_alliance'` | courier contracts assigned to configured corporation by an alliance member
-`'corp_public'` | any courier contract assigned to the configured corporation
+Price base | Base price in ISK. Shown as "Fix price" in the calculator if it is the only price component.
+Price minimum | Minimum total price in ISK
+Price markup from volume | Add-on price in ISK per m3 of volume
+Price markup from collateral | Add-on price in percent of the collateral
 
-You can switch to a different operation mode with the following process. Please note that this will delete your current contract statistics:
+The reward is the sum of the base price and both markups, but never less than the minimum price.
 
-- Delete the current contract handler. This can be done on the admin site with the delete action.
-- Change the operation mode in your local settings
-- Restart your AA instance
-- Create a new contract handler with the "Setup My Corporation/Alliance" button
+> [!TIP]
+> For a route without a reward, set "Price base" to 0 and leave the other price components empty.
+
+All other options are optional:
+
+Name | Description
+-- | --
+Is active | Pricings that are not active are not used or shown
+Is default | The default pricing is preselected in the calculator. Please mark only one pricing as default.
+Is bidirectional | Whether the pricing applies to both directions of the route or only to the specified one
+Price per volume modifier enabled | Whether the global price per volume modifier is used
+Volume minimum | Minimum allowed volume in m3
+Volume maximum | Maximum allowed volume in m3
+Collateral minimum | Minimum required collateral in ISK
+Collateral maximum | Maximum allowed collateral in ISK
+Days to expire | Recommended days for contracts to expire
+Days to complete | Recommended days for contract completion
+Details | Additional instructions for customers, shown in the calculator
+
+#### Price per volume modifier
+
+With the price per volume modifier you can adjust the prices of many routes at once, e.g. when fuel prices change. It is a percentage that is added to the volume markup of all pricings that have "Price per volume modifier enabled" turned on. It can also be negative.
+
+For example, with a volume markup of 200 ISK per m3 and a modifier of 10, customers pay 220 ISK per m3.
+
+You set the modifier on the admin site under **Freight / Contract handler**.
+
+### Locations
+
+You can only select locations for a pricing that the app already knows. There are two ways to add a station or structure:
+
+- **From a contract**: Create a courier contract between the locations in the game. They are added with the next contract sync.
+- **By ID**: Click **Add Location** in the app and enter the ID of the station or structure
+
+> [!TIP]
+> To get the ID of a structure you can dock at, create a link to it in the game and copy that link into a text editor. See [this article](https://wiki.eveuniversity.org/How_to_get_ID) for a detailed guide.
+
+### Contract check
+
+The app checks whether contracts comply with the pricing of their route:
+
+- The reward is not below the calculated reward
+- The volume is within the minimum and maximum of the pricing
+- The collateral is within the minimum and maximum of the pricing
+
+The contract list shows the result in the "Contract Check" column. Contracts that passed have a green checkmark. Contracts with issues have a red warning sign, and you can see the issues by hovering over it. Contracts without a matching pricing are not checked.
+
+### Discord notifications
+
+There are two kinds of notifications. The color of a notification shows the result of the contract check: green for passed and red for failed.
+
+- **Pilots**: Inform your freight pilots about new contracts in a Discord channel. To enable them, set `FREIGHT_DISCORD_WEBHOOK_URL` to the webhook of that channel.
+- **Customers**: Inform the issuer when a contract is received, picked up, delivered or failed. If the contract has issues, the first notification asks the customer to correct them. To enable them, choose one of these options:
+  - Channel: Set `FREIGHT_DISCORD_CUSTOMERS_WEBHOOK_URL` to the webhook of a Discord channel. Customers are mentioned in the message.
+  - Direct message: Set up Discord Proxy as described below. This option is used if both are enabled.
+
+Customers only get notifications if they have an active Discord account on Auth.
+
+By default, there are no notifications for contracts without a matching pricing. To get notifications for all contracts, set `FREIGHT_NOTIFY_ALL_CONTRACTS = True`.
+
+#### Setting up Discord Proxy
+
+1. Install [Discord Proxy](https://github.com/AllianceAuth-Apps/discordproxy) in the same virtual environment as Alliance Auth and start its server. See the [installation guide](https://discordproxy.readthedocs.io/en/latest/operations.html#installation) for details.
+2. Add `FREIGHT_DISCORDPROXY_ENABLED = True` to your `local.py`
+3. Restart your supervisor services for Auth
+
+### Operation modes
+
+The operation mode defines which courier contracts the app processes. It ignores all other contracts.
+
+Name | Assigned to | Issued by
+-- | -- | --
+`my_alliance` | Your alliance | Alliance members
+`my_corporation` | Your corporation | Corporation members
+`corp_in_alliance` | Your corporation | Alliance members
+`corp_public` | Your corporation | Everyone
+
+To switch to a different operation mode:
+
+1. Delete the current contract handler on the admin site under **Freight / Contract handler**
+2. Change `FREIGHT_OPERATION_MODE` in your `local.py`
+3. Restart your supervisor services for Auth
+4. Set up a new contract handler with the setup button in the app
+
+> [!WARNING]
+> Deleting the contract handler also deletes all its contracts, and with them your current statistics.
+
+### Admin actions
+
+You can run these actions on the admin site:
+
+Page | Action | Description
+-- | -- | --
+Contract handler | Fetch contracts from Eve Online server | Sync the contracts now, without waiting for the periodic task
+Contract handler | Send notifications for outstanding contracts | Send notifications again, even if they have been sent before
+Contract handler | Update pricing info for all contracts | Match all contracts that are not completed with the current pricings again
+Contracts | Send pilots notification for selected contracts to Discord | Send the pilot notification for these contracts again
+Contracts | Send customer notification for selected contracts to Discord | Send the customer notification for these contracts again
+Locations | Update selected locations from ESI | Update these locations, e.g. after a structure was renamed
+
+## Permissions
+
+Name | Purpose | Code
+-- | -- | --
+Can add / update locations | Add and update locations, i.e. stations and structures | `freight.add_location`
+Can access this app | Access the app. Everyone who should use the app needs this permission, e.g. the Member state. | `freight.basic_access`
+Can setup contract handler | Set up the character for syncing contracts. Should be limited to admins and leadership. The owner of that character must keep this permission, or the sync stops working. | `freight.setup_contract_handler`
+Can use the calculator | Use the "Reward Calculator" and "My Contracts" pages. Usually given to everyone who has access to the app. | `freight.use_calculator`
+Can view the contracts list | View the "All Contracts" page | `freight.view_contracts`
+Can view freight statistics | View the "Statistics" page | `freight.view_statistics`
+
+## Settings
+
+You can change these settings by adding them to your `local.py`. All settings are optional.
+
+Name | Description | Default
+-- | -- | --
+`DISCORDPROXY_HOST` | Host used to communicate with Discord Proxy. | `localhost`
+`DISCORDPROXY_PORT` | Port used to communicate with Discord Proxy. | `50051`
+`FREIGHT_APP_NAME` | Name of this app as shown in the Auth sidebar, page titles and as default avatar name for notifications. | `Freight`
+`FREIGHT_CONTRACT_SYNC_GRACE_MINUTES` | Number of minutes until a delayed sync is recognized as an error. | `30`
+`FREIGHT_DISCORDPROXY_ENABLED` | Whether to use Discord Proxy for sending customer notifications as direct messages. This requires the app Discord Proxy to be setup and running on your system and AA's Discord Services to be enabled. | `False`
+`FREIGHT_DISCORD_AVATAR_NAME` | Will be shown as "user name" instead of what is configured as app name for notifications when defined. Optional. | `None`
+`FREIGHT_DISCORD_CUSTOMERS_WEBHOOK_URL` | Webhook URL for the Discord channel where contract notifications for customers should appear. Optional. | `None`
+`FREIGHT_DISCORD_DISABLE_BRANDING` | Turns off setting the name and avatar url for the webhook. Notifications will be posted by a bot called "Freight" with the logo of your organization as avatar image. | `False`
+`FREIGHT_DISCORD_MENTIONS` | Optional mention string put in front of every notification to create pings. Typical values are: `@here` or `@everyone`. You can also mention roles, however you will need to add the role ID for that. The format is: `<@&role_id>` and you can get the role ID by entering `_<@role_name>` in a channel on Discord. See [this guide](https://www.reddit.com/r/discordapp/comments/580qib/how_do_i_mention_a_role_with_webhooks/) for details. | `None`
+`FREIGHT_DISCORD_WEBHOOK_URL` | Webhook URL used for the Discord channel where contract notifications for pilots should appear. Optional. | `None`
+`FREIGHT_ESI_TIMEOUT_ENABLED` | Whether ESI requests have a timeout. | `True`
+`FREIGHT_FULL_ROUTE_NAMES` | Show full name of locations in route, e.g on calculator drop down. | `False`
+`FREIGHT_HOURS_UNTIL_STALE_STATUS` | Defines after how many hours the status of a contract is considered to be stale. Customer notifications will not be sent for a contract status that has become stale. This setting also prevents the app from sending out customer notifications for old contracts. | `24`
+`FREIGHT_NOTIFY_ALL_CONTRACTS` | Send Discord notifications about every contract, even if no pricing defined. | `False`
+`FREIGHT_OPERATION_MODE` | Operation mode to use. See [Operation modes](#operation-modes) for the available modes and how to switch between them. | `my_alliance`
+`FREIGHT_STATISTICS_MAX_DAYS` | Sets the number of days that are considered for creating the statistics. | `90`
+
+## Support & Contribution
+
+For bugs and feature requests, please open an [issue](https://github.com/AllianceAuth-Apps/aa-freight/issues). For questions, join our [Discord](https://discord.gg/zmh52wnfvM) server.
+
+Contributions are welcome! Please discuss your idea on Discord first.
+
+## Credits
+
+"EVE", "EVE Online", "CCP", and all related logos and images are trademarks or registered trademarks of CCP hf.

@@ -83,7 +83,7 @@ msgid "customer notified"
 msgstr ""
 
 #: admin.py:199
-msgid "Sent pilots notification for selected contracts to Discord"
+msgid "Send pilots notification for selected contracts to Discord"
 msgstr ""
 
 #: admin.py:206
@@ -92,7 +92,7 @@ msgid "Sent pilots notification for contract %d to Discord"
 msgstr ""
 
 #: admin.py:211
-msgid "Sent customer notification for selected contracts to Discord"
+msgid "Send customer notification for selected contracts to Discord"
 msgstr ""
 
 #: admin.py:218

@@ -88,7 +88,7 @@ msgid "customer notified"
 msgstr "заказчик уведомлен"
 
 #: admin.py:199
-msgid "Sent pilots notification for selected contracts to Discord"
+msgid "Send pilots notification for selected contracts to Discord"
 msgstr "Отправить пилотам оповещения о выбранных контрактах в Дискорд"
 
 #: admin.py:206
@@ -97,7 +97,7 @@ msgid "Sent pilots notification for contract %d to Discord"
 msgstr "Отправить пилотам оповещения о контракте %d в Дискорд"
 
 #: admin.py:211
-msgid "Sent customer notification for selected contracts to Discord"
+msgid "Send customer notification for selected contracts to Discord"
 msgstr "Отправить клиенту оповещение о выбранных контрактах в Дискорд"
 
 #: admin.py:218
