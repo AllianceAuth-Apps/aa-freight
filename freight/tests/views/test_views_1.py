@@ -1,7 +1,7 @@
 from http import HTTPStatus
 from unittest.mock import patch
 
-from django.test import RequestFactory, tag
+from django.test import RequestFactory
 from django.urls import reverse
 
 from app_utils.testdata_factories import (
@@ -419,14 +419,13 @@ class TestSetupContractHandler(NoSocketsTestCase):
             MODULE_PATH + ".FREIGHT_OPERATION_MODE", FREIGHT_OPERATION_MODE_MY_ALLIANCE
         ):
             orig_view = views.setup_contract_handler.__wrapped__.__wrapped__.__wrapped__
+            response = orig_view(request, token)
 
         # then
-        response = orig_view(request, token)
         self.assertEqual(mock_run_contracts_sync.delay.call_count, 1)
         self.assertEqual(response.status_code, HTTPStatus.FOUND)
         self.assertEqual(response.url, reverse("freight:index"))
 
-    @tag("tox_disabled")  # TODO: Make test work in tox
     def test_should_return_error_when_user_is_not_in_an_alliance(
         self, mock_run_contracts_sync, mock_message
     ):
@@ -453,9 +452,9 @@ class TestSetupContractHandler(NoSocketsTestCase):
             MODULE_PATH + ".FREIGHT_OPERATION_MODE", FREIGHT_OPERATION_MODE_MY_ALLIANCE
         ):
             orig_view = views.setup_contract_handler.__wrapped__.__wrapped__.__wrapped__
+            response = orig_view(request, token)
 
         # then
-        response = orig_view(request, token)
         self.assertEqual(mock_message.error.call_count, 1)
         self.assertEqual(mock_run_contracts_sync.delay.call_count, 0)
         self.assertEqual(response.status_code, HTTPStatus.FOUND)
@@ -487,9 +486,9 @@ class TestSetupContractHandler(NoSocketsTestCase):
             MODULE_PATH + ".FREIGHT_OPERATION_MODE", FREIGHT_OPERATION_MODE_MY_ALLIANCE
         ):
             orig_view = views.setup_contract_handler.__wrapped__.__wrapped__.__wrapped__
+            response = orig_view(request, token)
 
         # then
-        response = orig_view(request, token)
         self.assertEqual(mock_message.error.call_count, 1)
         self.assertEqual(response.status_code, HTTPStatus.FOUND)
         self.assertEqual(response.url, reverse("freight:index"))
