@@ -2,5 +2,5 @@
 
 default_app_config = "freight.apps.FreightConfig"
 
-__version__ = "3.1.0"
+__version__ = "3.2.0"
 __title__ = "Freight"
