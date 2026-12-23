@@ -551,10 +551,13 @@ class Contract(models.Model):
                 )
 
             case self.Status.FAILED:
-                contents += (
-                    f"Your contract has been **failed** {acceptor_text}"
-                    "Thank you for using our freight service."
-                )
+                if self.acceptor_name:
+                    contents += (
+                        f"Your contract has been **failed** by {self.acceptor_name}.\n"
+                    )
+                else:
+                    contents += "Your contract has **failed**.\n"
+                contents += "Thank you for using our freight service."
 
             case _:
                 raise NotImplementedError
