@@ -9,7 +9,7 @@ from django.db.models import Count, Q, Sum
 from django.forms import HiddenInput
 from django.http import JsonResponse
 from django.shortcuts import get_object_or_404, redirect, render
-from django.utils.html import format_html
+from django.utils.html import escape, format_html
 from django.utils.text import format_lazy
 from django.utils.timezone import now
 from django.utils.translation import gettext_lazy as __
@@ -99,6 +99,8 @@ def contract_list_all(request):
 @permission_required("freight.basic_access")
 def contract_list_data(request, category: str) -> JsonResponse:
     """Return list of outstanding contracts for contract_list AJAX call."""
+    # Names must be escaped here, because the filter dropdowns use the raw data
+    # and ignore any DataTables renderer.
     contracts_data = []
     contracts_qs = Contract.objects.select_related(
         "acceptor",
@@ -142,17 +144,17 @@ def contract_list_data(request, category: str) -> JsonResponse:
                 "volume": contract.volume,
                 "date_issued": contract.date_issued.isoformat(),
                 "date_expired": contract.date_expired.isoformat(),
-                "issuer": contract.issuer.character_name,
+                "issuer": escape(contract.issuer.character_name),
                 "date_accepted": (
                     contract.date_accepted.isoformat()
                     if contract.date_accepted
                     else None
                 ),
-                "acceptor": contract.acceptor_name,
+                "acceptor": escape(contract.acceptor_name or ""),
                 "has_pricing": contract.has_pricing,
                 "has_pricing_errors": contract.has_pricing_errors,
                 "pricing_check": pricing_check,
-                "route_name": route_name,
+                "route_name": escape(route_name),
                 "is_in_progress": contract.is_in_progress,
                 "is_failed": contract.is_failed,
                 "is_completed": contract.is_completed,
@@ -446,7 +448,7 @@ def statistics_routes_data(request):
     )
     totals = [
         {
-            "name": route.name,
+            "name": escape(route.name),
             "contracts": route.contracts_count,
             "rewards": route.rewards,
             "collaterals": route.collaterals,
@@ -481,8 +483,8 @@ def statistics_pilots_data(request):
     )
     totals = [
         {
-            "name": pilot.character_name,
-            "corporation": pilot.corporation_name,
+            "name": escape(pilot.character_name),
+            "corporation": escape(pilot.corporation_name),
             "contracts": pilot.contracts_count,
             "rewards": pilot.rewards,
             "collaterals": pilot.collaterals,
@@ -535,8 +537,8 @@ def statistics_pilot_corporations_data(request):
             )
             totals.append(
                 {
-                    "name": corporation.corporation_name,
-                    "alliance": alliance,
+                    "name": escape(corporation.corporation_name),
+                    "alliance": escape(alliance),
                     "contracts": corporation.contracts_count,
                     "rewards": corporation.rewards,
                     "collaterals": corporation.collaterals,
@@ -565,8 +567,8 @@ def statistics_customer_data(request):
     )
     totals = [
         {
-            "name": customer.character_name,
-            "corporation": customer.corporation_name,
+            "name": escape(customer.character_name),
+            "corporation": escape(customer.corporation_name),
             "contracts": customer.contracts_count,
             "rewards": customer.rewards,
             "collaterals": customer.collaterals,

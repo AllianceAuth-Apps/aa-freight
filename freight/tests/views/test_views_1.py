@@ -342,6 +342,53 @@ class TestContractListData_ResponseDetails(NoSocketsTestCase):
         self.assertEqual(obj["contract_id"], contract.contract_id)
         self.assertEqual(obj["status"], "in progress")
 
+    def test_should_escape_names(self):
+        # given
+        pricing = PricingFactory(
+            start_location=LocationStationFactory(name="<b>Jita</b>"),
+            end_location=LocationStationFactory(name="Amamake"),
+        )
+        issuer = UserMainFactory(
+            main_character__character=EveCharacterFactory(
+                character_name="<b>Miles</b> O'Brien"
+            )
+        )
+        ContractFactory(
+            acceptor=EveCharacterFactory(character_name="<b>Bruce</b> Wayne"),
+            accepted=True,
+            handler=self.handler,
+            pricing=pricing,
+            user=issuer,
+        )
+        request = self.factory.get(
+            reverse("freight:contract_list_data", args={constants.CONTRACT_LIST_ALL})
+        )
+        request.user = self.user
+
+        # when
+        response = views.contract_list_data(request, constants.CONTRACT_LIST_ALL)
+
+        # then
+        obj = json_response_to_python(response)["data"][0]
+        self.assertEqual(obj["issuer"], "&lt;b&gt;Miles&lt;/b&gt; O&#x27;Brien")
+        self.assertEqual(obj["acceptor"], "&lt;b&gt;Bruce&lt;/b&gt; Wayne")
+        self.assertEqual(obj["route_name"], "&lt;b&gt;Jita&lt;/b&gt; &lt;-&gt; Amamake")
+
+    def test_should_return_empty_acceptor_when_contract_is_not_accepted(self):
+        # given
+        ContractFactory(handler=self.handler)
+        request = self.factory.get(
+            reverse("freight:contract_list_data", args={constants.CONTRACT_LIST_ALL})
+        )
+        request.user = self.user
+
+        # when
+        response = views.contract_list_data(request, constants.CONTRACT_LIST_ALL)
+
+        # then
+        obj = json_response_to_python(response)["data"][0]
+        self.assertEqual(obj["acceptor"], "")
+
 
 @patch(MODULE_PATH + ".messages", autospec=True)
 @patch(MODULE_PATH + ".tasks.run_contracts_sync", autospec=True)
@@ -534,7 +581,7 @@ class TestStatistics(NoSocketsTestCase):
         self.assertEqual(obj["collaterals"], 3_000_000_000)
         self.assertEqual(obj["contracts"], 2)
         self.assertEqual(obj["customers"], 2)
-        self.assertEqual(obj["name"], "Jita <-> Amamake")
+        self.assertEqual(obj["name"], "Jita &lt;-&gt; Amamake")
         self.assertEqual(obj["pilots"], 1)
         self.assertEqual(obj["rewards"], 300_000_000)
         self.assertEqual(obj["volume"], 300_000)
@@ -761,3 +808,68 @@ class TestStatistics(NoSocketsTestCase):
         self.assertEqual(obj["corporation"], corporation_name)
         self.assertEqual(obj["rewards"], 300_000_000)
         self.assertEqual(obj["volume"], 300_000)
+
+
+class TestStatistics_EscapeNames(NoSocketsTestCase):
+    @classmethod
+    def setUpClass(cls):
+        super().setUpClass()
+        cls.factory = RequestFactory()
+        cls.user = UserMainFactory(
+            permissions__=["freight.basic_access", "freight.view_statistics"]
+        )
+        corporation = EveCorporationInfoFactory(
+            corporation_name="<b>Wayne</b> Foods",
+            alliance=EveAllianceInfoFactory(alliance_name="<b>Wayne</b> Group"),
+        )
+        ContractFactory(
+            acceptor=EveCharacterFactory(
+                character_name="<b>Bruce</b> Wayne", corporation=corporation
+            ),
+            finished=True,
+            handler=ContractHandlerFactory(user=cls.user),
+            issuer=EveCharacterFactory(
+                character_name="<b>Miles</b> O'Brien", corporation=corporation
+            ),
+            pricing=PricingFactory(
+                start_location=LocationStationFactory(name="<b>Jita</b>"),
+                end_location=LocationStationFactory(name="Amamake"),
+            ),
+        )
+
+    def _fetch_first_row(self, view_name: str) -> dict:
+        request = self.factory.get(reverse(f"freight:{view_name}"))
+        request.user = self.user
+        response = getattr(views, view_name)(request)
+        return json_response_to_python(response)["data"][0]
+
+    def test_should_escape_names_of_routes(self):
+        # when
+        obj = self._fetch_first_row("statistics_routes_data")
+
+        # then
+        self.assertEqual(obj["name"], "&lt;b&gt;Jita&lt;/b&gt; &lt;-&gt; Amamake")
+
+    def test_should_escape_names_of_pilots(self):
+        # when
+        obj = self._fetch_first_row("statistics_pilots_data")
+
+        # then
+        self.assertEqual(obj["name"], "&lt;b&gt;Bruce&lt;/b&gt; Wayne")
+        self.assertEqual(obj["corporation"], "&lt;b&gt;Wayne&lt;/b&gt; Foods")
+
+    def test_should_escape_names_of_pilot_corporations(self):
+        # when
+        obj = self._fetch_first_row("statistics_pilot_corporations_data")
+
+        # then
+        self.assertEqual(obj["name"], "&lt;b&gt;Wayne&lt;/b&gt; Foods")
+        self.assertEqual(obj["alliance"], "&lt;b&gt;Wayne&lt;/b&gt; Group")
+
+    def test_should_escape_names_of_customers(self):
+        # when
+        obj = self._fetch_first_row("statistics_customer_data")
+
+        # then
+        self.assertEqual(obj["name"], "&lt;b&gt;Miles&lt;/b&gt; O&#x27;Brien")
+        self.assertEqual(obj["corporation"], "&lt;b&gt;Wayne&lt;/b&gt; Foods")
