@@ -5,10 +5,10 @@ from django.utils.translation import gettext_lazy as _
 from app_utils.app_settings import clean_setting
 
 DISCORDPROXY_HOST = clean_setting("DISCORDPROXY_HOST", "localhost")
-"""Port used to communicate with Discord Proxy."""
+"""Host used to communicate with Discord Proxy."""
 
 DISCORDPROXY_PORT = clean_setting("DISCORDPROXY_PORT", 50051)
-"""Host used to communicate with Discord Proxy."""
+"""Port used to communicate with Discord Proxy."""
 
 
 FREIGHT_APP_NAME = clean_setting("FREIGHT_APP_NAME", "Freight", required_type=str)

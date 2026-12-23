@@ -1,4 +1,4 @@
-"""An Alliance Auth app for running a freight service."""
+"""Run a freight service for your alliance or corporation. Built for Alliance Auth."""
 
 default_app_config = "freight.apps.FreightConfig"
 
