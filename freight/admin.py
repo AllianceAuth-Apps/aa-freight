@@ -195,7 +195,7 @@ class ContractAdmin(admin.ModelAdmin):
         return ", ".join(sorted(notifications, reverse=True))
 
     @admin.action(
-        description=_("Sent pilots notification for selected contracts to Discord")
+        description=_("Send pilots notification for selected contracts to Discord")
     )
     def send_pilots_notification(self, request, queryset):
         for obj in queryset:
@@ -207,7 +207,7 @@ class ContractAdmin(admin.ModelAdmin):
             )
 
     @admin.action(
-        description=_("Sent customer notification for selected contracts to Discord")
+        description=_("Send customer notification for selected contracts to Discord")
     )
     def send_customer_notification(self, request, queryset):
         for obj in queryset:

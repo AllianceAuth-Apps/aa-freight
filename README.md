@@ -246,8 +246,8 @@ Page | Action | Description
 Contract handler | Fetch contracts from Eve Online server | Sync the contracts now, without waiting for the periodic task
 Contract handler | Send notifications for outstanding contracts | Send notifications again, even if they have been sent before
 Contract handler | Update pricing info for all contracts | Match all contracts that are not completed with the current pricings again
-Contracts | Sent pilots notification for selected contracts to Discord | Send the pilot notification for these contracts again
-Contracts | Sent customer notification for selected contracts to Discord | Send the customer notification for these contracts again
+Contracts | Send pilots notification for selected contracts to Discord | Send the pilot notification for these contracts again
+Contracts | Send customer notification for selected contracts to Discord | Send the customer notification for these contracts again
 Locations | Update selected locations from ESI | Update these locations, e.g. after a structure was renamed
 
 ## Permissions
